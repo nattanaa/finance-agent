@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Finance Agent: sandbox check</title>
+        <style>
+            body { font-family: system-ui, sans-serif; max-width: 860px; margin: 3rem auto; padding: 0 1rem; color: #23323b; }
+            h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+            p { color: #6b7780; }
+            button { padding: 0.7rem 1.4rem; background: #2f5468; color: #fff; border: none; cursor: pointer; font-size: 0.9rem; }
+            button:disabled { opacity: 0.4; }
+            #verdict { font-size: 1.4rem; font-weight: 700; margin: 1.25rem 0 0.5rem; }
+            .pass { color: #2f7d4f; } .fail { color: #b8574f; }
+            table { border-collapse: collapse; width: 100%; font-size: 0.85rem; margin-top: 0.75rem; }
+            td, th { border-bottom: 1px solid #e4ddd0; padding: 0.4rem 0.5rem; text-align: left; vertical-align: top; }
+            pre { background: #f4efe6; padding: 0.75rem; font-size: 0.75rem; white-space: pre-wrap; word-break: break-word; }
+        </style>
+    </head>
+    <body>
+        <h1>Finance Agent: sandbox check</h1>
+        <p>Runs one what-if calculation and a set of escape attempts inside the code sandbox on this server.</p>
+        <button id="run">Run sandbox test</button>
+        <div id="verdict"></div>
+        <div id="out"></div>
+        <script>
+            const btn = document.getElementById("run");
+            const verdict = document.getElementById("verdict");
+            const out = document.getElementById("out");
+
+            function cell(row, text) {
+                const td = document.createElement("td");
+                td.textContent = text;
+                row.appendChild(td);
+            }
+
+            btn.addEventListener("click", async () => {
+                btn.disabled = true;
+                verdict.textContent = "Running...";
+                verdict.className = "";
+                out.replaceChildren();
+                try {
+                    const res = await fetch("/sandbox-test");
+                    if (!res.ok) throw new Error("server responded " + res.status);
+                    const data = await res.json();
+                    verdict.textContent = data.verdict + " (what-if " + (data.what_if.ok ? "ok" : "wrong") +
+                        ", attacks blocked " + data.attacks_blocked + ")";
+                    verdict.className = data.verdict === "PASS" ? "pass" : "fail";
+
+                    const table = document.createElement("table");
+                    const head = table.insertRow();
+                    ["Attack", "Blocked", "Seconds", "Detail"].forEach((h) => {
+                        const th = document.createElement("th");
+                        th.textContent = h;
+                        head.appendChild(th);
+                    });
+                    for (const a of data.attacks) {
+                        const row = table.insertRow();
+                        cell(row, a.attack);
+                        cell(row, a.blocked ? "yes" : "NO");
+                        cell(row, a.seconds);
+                        cell(row, a.detail);
+                    }
+                    const pre = document.createElement("pre");
+                    pre.textContent = JSON.stringify({ what_if: data.what_if, environment: data.environment }, null, 2);
+                    out.append(table, pre);
+                } catch (e) {
+                    verdict.textContent = "Error: " + e.message;
+                    verdict.className = "fail";
+                }
+                btn.disabled = false;
+            });
+        </script>
+    </body>
+</html>
