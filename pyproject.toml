@@ -1,11 +1,22 @@
 [project]
 name = "finance-agent"
 version = "0.1.0"
-description = "Personal finance agent: upload a bank CSV, ask questions, find subscriptions, run what-ifs"
+description = "Money Lens: upload a bank CSV, ask questions, find subscriptions, run what-ifs"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115",
     "uvicorn>=0.30",
+    "python-multipart>=0.0.9",
     "pandas>=2.2",
     "numpy>=2.0",
+    "duckdb>=1.1",
+    "pydantic>=2.7",
+    "litellm>=1.50",
+    "google-cloud-aiplatform>=1.40",
 ]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

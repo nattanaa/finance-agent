@@ -1,75 +1,277 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Finance Agent: sandbox check</title>
-        <style>
-            body { font-family: system-ui, sans-serif; max-width: 860px; margin: 3rem auto; padding: 0 1rem; color: #23323b; }
-            h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
-            p { color: #6b7780; }
-            button { padding: 0.7rem 1.4rem; background: #2f5468; color: #fff; border: none; cursor: pointer; font-size: 0.9rem; }
-            button:disabled { opacity: 0.4; }
-            #verdict { font-size: 1.4rem; font-weight: 700; margin: 1.25rem 0 0.5rem; }
-            .pass { color: #2f7d4f; } .fail { color: #b8574f; }
-            table { border-collapse: collapse; width: 100%; font-size: 0.85rem; margin-top: 0.75rem; }
-            td, th { border-bottom: 1px solid #e4ddd0; padding: 0.4rem 0.5rem; text-align: left; vertical-align: top; }
-            pre { background: #f4efe6; padding: 0.75rem; font-size: 0.75rem; white-space: pre-wrap; word-break: break-word; }
-        </style>
-    </head>
-    <body>
-        <h1>Finance Agent: sandbox check</h1>
-        <p>Runs one what-if calculation and a set of escape attempts inside the code sandbox on this server.</p>
-        <button id="run">Run sandbox test</button>
-        <div id="verdict"></div>
-        <div id="out"></div>
-        <script>
-            const btn = document.getElementById("run");
-            const verdict = document.getElementById("verdict");
-            const out = document.getElementById("out");
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Money Lens</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --ink: #14202b; --muted: #5f6b76; --faint: #8a949d;
+    --line: #e3e7eb; --blue: #1f5fbf; --blue-soft: #e8f0fb; --green: #1d7a4f; --green-soft: #e7f4ed;
+    --amber: #8a5a00; --amber-soft: #fdf3dc; --red: #b3261e; --radius: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); font-size: 14px; }
+  header { display: flex; align-items: center; gap: 12px; padding: 14px 24px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .logo { width: 28px; height: 28px; border-radius: 8px; background: var(--blue); display: grid; place-items: center; color: #fff; font-weight: 600; }
+  header h1 { font-size: 17px; font-weight: 600; }
+  header p { color: var(--muted); font-size: 13px; }
+  header .spacer { flex: 1; }
+  button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 7px 14px; }
+  button:hover { border-color: #c5ccd3; }
+  button.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  button.primary:hover { background: #194f9f; }
+  .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 20px; padding: 20px 24px; max-width: 1200px; margin: 0 auto; }
+  aside, main section { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+  aside { padding: 16px; align-self: start; display: flex; flex-direction: column; gap: 14px; }
+  .label { font-size: 12px; color: var(--muted); text-transform: none; letter-spacing: 0.01em; }
+  #drop { border: 1.5px dashed #c5ccd3; border-radius: var(--radius); padding: 18px 10px; text-align: center; color: var(--muted); cursor: pointer; }
+  #drop.over { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+  #files { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  #files li { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; padding: 6px 8px; border-radius: 6px; background: var(--bg); }
+  .pill { font-size: 11px; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+  .pill.ok { background: var(--green-soft); color: var(--green); }
+  .pill.wait { background: var(--amber-soft); color: var(--amber); }
+  .note { font-size: 12px; color: var(--faint); }
+  main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  #kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+  .kpi .v { font-size: 22px; font-weight: 600; margin-top: 4px; }
+  section { padding: 16px 18px; }
+  .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-top: 12px; }
+  .card.pending { border-color: #f0d9a6; background: #fffcf4; }
+  .card h3 { font-size: 14px; font-weight: 600; }
+  .card .sub { color: var(--muted); font-size: 12px; margin: 2px 0 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px 12px; }
+  .grid label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
+  select, input[type=text] { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+  th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .out { color: var(--ink); } .in { color: var(--green); }
+  .actions { display: flex; gap: 8px; margin-top: 12px; align-items: center; }
+  .error { color: var(--red); font-size: 12px; }
+  #chat-input { display: flex; gap: 8px; margin-top: 12px; }
+  #chat-input input { flex: 1; }
+  .empty { color: var(--muted); padding: 8px 0; }
+  footer { text-align: center; color: var(--faint); font-size: 12px; padding: 10px 0 24px; }
+  footer a { color: var(--faint); }
+  @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } #kpis { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true">$</div>
+  <div><h1>Money Lens</h1><p>Where did my money go?</p></div>
+  <div class="spacer"></div>
+  <button id="reset" type="button">Start over</button>
+</header>
 
-            function cell(row, text) {
-                const td = document.createElement("td");
-                td.textContent = text;
-                row.appendChild(td);
-            }
+<div class="layout">
+  <aside>
+    <div>
+      <div class="label">Your files</div>
+      <ul id="files"><li class="note">No files yet</li></ul>
+    </div>
+    <div id="drop" role="button" tabindex="0">Drop a bank CSV here<br /><span class="note">or click to choose</span></div>
+    <input id="picker" type="file" accept=".csv" multiple hidden />
+    <button id="samples" class="primary" type="button">Try with sample data</button>
+    <p class="note">Sample data is synthetic. Don't upload statements you aren't allowed to share.</p>
+  </aside>
 
-            btn.addEventListener("click", async () => {
-                btn.disabled = true;
-                verdict.textContent = "Running...";
-                verdict.className = "";
-                out.replaceChildren();
-                try {
-                    const res = await fetch("/sandbox-test");
-                    if (!res.ok) throw new Error("server responded " + res.status);
-                    const data = await res.json();
-                    verdict.textContent = data.verdict + " (what-if " + (data.what_if.ok ? "ok" : "wrong") +
-                        ", attacks blocked " + data.attacks_blocked + ")";
-                    verdict.className = data.verdict === "PASS" ? "pass" : "fail";
+  <main>
+    <div id="kpis" hidden>
+      <div class="kpi"><div class="label" id="k1-label">Spent last month</div><div class="v" id="k1">–</div></div>
+      <div class="kpi"><div class="label">Top category</div><div class="v" id="k2">–</div></div>
+      <div class="kpi"><div class="label">Transactions</div><div class="v" id="k3">–</div></div>
+    </div>
 
-                    const table = document.createElement("table");
-                    const head = table.insertRow();
-                    ["Attack", "Blocked", "Seconds", "Detail"].forEach((h) => {
-                        const th = document.createElement("th");
-                        th.textContent = h;
-                        head.appendChild(th);
-                    });
-                    for (const a of data.attacks) {
-                        const row = table.insertRow();
-                        cell(row, a.attack);
-                        cell(row, a.blocked ? "yes" : "NO");
-                        cell(row, a.seconds);
-                        cell(row, a.detail);
-                    }
-                    const pre = document.createElement("pre");
-                    pre.textContent = JSON.stringify({ what_if: data.what_if, environment: data.environment }, null, 2);
-                    out.append(table, pre);
-                } catch (e) {
-                    verdict.textContent = "Error: " + e.message;
-                    verdict.className = "fail";
-                }
-                btn.disabled = false;
-            });
-        </script>
-    </body>
+    <section id="review" hidden>
+      <div class="label">Check how each file was read</div>
+      <div id="cards"></div>
+    </section>
+
+    <section>
+      <div class="label">Ask about your money</div>
+      <div id="chat" class="empty">Add a file to start. Chat arrives in the next build.</div>
+      <div id="chat-input"><input type="text" placeholder="Where did my money go in October?" disabled /><button disabled>Send</button></div>
+    </section>
+  </main>
+</div>
+<footer><a href="/sandbox-test" target="_blank" rel="noopener">Sandbox self-test</a></footer>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const money = (n) => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  let sessionId = null;
+
+  // Build DOM nodes without innerHTML: file names and descriptions come from user files.
+  function el(tag, props = {}, ...children) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (k === "class") node.className = v;
+      else if (k === "text") node.textContent = v;
+      else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+      else node.setAttribute(k, v);
+    }
+    for (const c of children.flat()) if (c != null) node.append(c);
+    return node;
+  }
+
+  function store(key, value) { try { value == null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch (_) {} }
+  function load(key) { try { return localStorage.getItem(key); } catch (_) { return null; } }
+
+  async function api(path, options = {}) {
+    const res = await fetch(path, options);
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || data.detail || "Server responded " + res.status);
+    return data;
+  }
+
+  async function ensureSession() {
+    if (sessionId) return sessionId;
+    sessionId = (await api("/api/session", { method: "POST" })).session_id;
+    store("moneylens_session", sessionId);
+    return sessionId;
+  }
+
+  function renderFiles(files) {
+    const list = $("files");
+    list.replaceChildren();
+    if (!files.length) return list.append(el("li", { class: "note", text: "No files yet" }));
+    for (const f of files) {
+      list.append(el("li", {}, el("span", { text: f.filename }),
+        el("span", { class: "pill " + (f.status === "confirmed" ? "ok" : "wait"), text: f.status === "confirmed" ? f.rows + " rows" : "check" })));
+    }
+  }
+
+  function renderSummary(s) {
+    if (!s) return;
+    $("kpis").hidden = false;
+    $("k1-label").textContent = "Spent in " + s.month;
+    $("k1").textContent = money(s.spent_last_month);
+    $("k2").textContent = s.top_category;
+    $("k3").textContent = s.transactions.toLocaleString();
+    $("chat").textContent = "Your data is ready. Chat arrives in the next build.";
+  }
+
+  const NICE = { single: "One amount column", debit_credit: "Separate out / in columns", checking: "Checking",
+                 credit_card: "Credit card", negative: "Negative numbers", positive: "Positive numbers", "": "—" };
+  function select(name, options, value) {
+    const s = el("select", { name });
+    for (const o of options) s.append(el("option", { value: o, text: NICE[o] ?? o }));
+    s.value = value ?? "";
+    return s;
+  }
+
+  // One card per uploaded file: the proposed mapping, editable, plus a preview of the result.
+  function mappingCard(up) {
+    const m = up.mapping, cols = up.columns;
+    const f = {
+      account_name: el("input", { type: "text", name: "account_name", value: m.account_name }),
+      account_type: select("account_type", ["checking", "credit_card"], m.account_type),
+      date_column: select("date_column", cols, m.date_column),
+      description_column: select("description_column", cols, m.description_column),
+      amount_mode: select("amount_mode", ["single", "debit_credit"], m.amount_mode),
+      amount_column: select("amount_column", ["", ...cols], m.amount_column),
+      spending_sign: select("spending_sign", ["", "negative", "positive"], m.spending_sign),
+      debit_column: select("debit_column", ["", ...cols], m.debit_column),
+      credit_column: select("credit_column", ["", ...cols], m.credit_column),
+    };
+    const field = (label, input) => el("label", {}, label, input);
+    const single = [field("Amount column", f.amount_column), field("Money out is shown as", f.spending_sign)];
+    const split = [field("Money out column", f.debit_column), field("Money in column", f.credit_column)];
+    const sync = () => {
+      const isSingle = f.amount_mode.value === "single";
+      single.forEach((n) => (n.hidden = !isSingle));
+      split.forEach((n) => (n.hidden = isSingle));
+    };
+    f.amount_mode.addEventListener("change", sync);
+
+    const rows = up.preview.map((r) => el("tr", {},
+      el("td", { text: r.date }), el("td", { text: r.description }),
+      el("td", { class: "num " + r.direction, text: (r.direction === "out" ? "−" : "+") + money(r.amount) })));
+    const error = el("span", { class: "error" });
+    const card = el("div", { class: "card pending" },
+      el("h3", { text: up.filename }),
+      el("div", { class: "sub", text: `${up.rows} rows, header on line ${up.header_row}. Read by ${up.mapping_source === "model" ? "the model" : "rules"}.` +
+        (m.note ? " " + m.note : "") }),
+      el("div", { class: "grid" },
+        field("Account name", f.account_name), field("Account type", f.account_type),
+        field("Date column", f.date_column), field("Description column", f.description_column),
+        field("Amounts", f.amount_mode), ...single, ...split),
+      el("table", {}, el("thead", {}, el("tr", {}, el("th", { text: "Date" }), el("th", { text: "Description" }), el("th", { class: "num", text: "Amount" }))),
+        el("tbody", {}, rows)),
+      el("div", { class: "actions" },
+        el("button", { class: "primary", type: "button", text: "Looks right", onclick: async (e) => {
+          e.target.disabled = true; error.textContent = "";
+          const mapping = Object.fromEntries(Object.entries(f).map(([k, n]) => [k, n.value === "" ? null : n.value]));
+          try {
+            const res = await api("/api/confirm", { method: "POST", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ session_id: sessionId, file_id: up.file_id, mapping }) });
+            card.remove();
+            if (!$("cards").children.length) $("review").hidden = true;
+            renderFiles(res.files); renderSummary(res.summary);
+          } catch (err) { error.textContent = err.message; e.target.disabled = false; }
+        } }),
+        el("span", { class: "note", text: "Change any field above if it's wrong." }), error));
+    sync();
+    return card;
+  }
+
+  function showUploads(uploads) {
+    $("review").hidden = false;
+    for (const up of uploads) $("cards").append(mappingCard(up));
+    api("/api/files?session_id=" + sessionId).then((d) => renderFiles(d.files)).catch(() => {});
+  }
+
+  async function uploadFiles(fileList) {
+    await ensureSession();
+    for (const file of fileList) {
+      const form = new FormData();
+      form.append("session_id", sessionId);
+      form.append("file", file);
+      try { showUploads([await api("/api/upload", { method: "POST", body: form })]); }
+      catch (err) { $("review").hidden = false; $("cards").append(el("div", { class: "card error", text: file.name + ": " + err.message })); }
+    }
+  }
+
+  $("samples").addEventListener("click", async (e) => {
+    e.target.disabled = true;
+    try {
+      await ensureSession();
+      const form = new FormData(); form.append("session_id", sessionId);
+      showUploads((await api("/api/samples", { method: "POST", body: form })).uploads);
+    } catch (err) { alertInline(err.message); }
+    e.target.disabled = false;
+  });
+
+  function alertInline(message) { $("review").hidden = false; $("cards").append(el("div", { class: "card error", text: message })); }
+
+  const drop = $("drop");
+  drop.addEventListener("click", () => $("picker").click());
+  drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") $("picker").click(); });
+  $("picker").addEventListener("change", (e) => uploadFiles(e.target.files));
+  drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+  drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); uploadFiles(e.dataTransfer.files); });
+
+  $("reset").addEventListener("click", () => {
+    sessionId = null; store("moneylens_session", null);
+    $("cards").replaceChildren(); $("review").hidden = true; $("kpis").hidden = true;
+    renderFiles([]); $("chat").textContent = "Add a file to start. Chat arrives in the next build.";
+  });
+
+  // Pick up where we left off (until the server restarts).
+  (async () => {
+    const saved = load("moneylens_session");
+    if (!saved) return;
+    try {
+      const d = await api("/api/files?session_id=" + saved);
+      sessionId = saved; renderFiles(d.files); renderSummary(d.summary);
+    } catch (_) { store("moneylens_session", null); }
+  })();
+</script>
+</body>
 </html>
