@@ -50,20 +50,30 @@
   button.primary { background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 600; }
   button.primary:hover { background: var(--teal-dark); }
 
-  .layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 20px; padding: 0 24px 20px; max-width: 1200px; margin: -52px auto 0; }
-  aside, main section, .panel { background: var(--panel); border: none; border-radius: var(--radius); box-shadow: var(--shadow); }
-  aside { padding: 18px; align-self: start; display: flex; flex-direction: column; gap: 14px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr); gap: 20px; padding: 0 24px 20px; max-width: 1280px; margin: -52px auto 0; align-items: start; }
+  .col-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .col-chat { position: sticky; top: 16px; min-width: 0; }
+  section { background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow); }
   .label { font-size: 13px; font-weight: 600; color: var(--ink); }
   .label .muted { font-weight: 400; color: var(--muted); }
-  #drop { border: 1.5px dashed #b9d3cc; border-radius: 12px; padding: 18px 10px; text-align: center; color: var(--muted); cursor: pointer; background: #fafdfc; }
+  .acc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  #files { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; margin-top: 10px; }
+  #files:empty { display: none; }
+  #files li button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left;
+                     font-size: 13px; padding: 9px 12px; border-radius: 12px; background: var(--bg); border: 1px solid transparent; }
+  #files li button:hover { border-color: var(--teal-2); background: #fff; }
+  #files li button .fn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .acc-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; margin-top: 12px; align-items: stretch; }
+  #drop { border: 1.5px dashed #b9d3cc; border-radius: 12px; padding: 12px; text-align: center; color: var(--muted); cursor: pointer; background: #fafdfc; }
   #drop.over { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
-  #files { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
-  #files li { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; padding: 8px 10px; border-radius: 10px; background: var(--bg); }
+  .acc-actions .primary { padding: 10px 18px; }
+  .ready .acc-actions { grid-template-columns: minmax(0, 1fr) auto; }
+  .ready #drop { padding: 8px; font-size: 13px; }
+  .ready #samples { background: #fff; color: var(--teal); border-color: #cfe5df; font-weight: 600; padding: 6px 14px; }
   .pill { font-size: 11px; padding: 2px 9px; border-radius: 999px; white-space: nowrap; font-weight: 600; }
   .pill.ok { background: var(--green-soft); color: var(--green); }
   .pill.wait { background: var(--amber-soft); color: var(--amber); }
   .note { font-size: 12px; color: var(--faint); }
-  main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   section { padding: 18px 20px; }
 
   /* Overview: one row per category, a bar for its share of the month, last month underneath. */
@@ -91,10 +101,18 @@
   th, td { text-align: left; padding: 6px; border-bottom: 1px solid var(--line); }
   td.num { text-align: right; font-variant-numeric: tabular-nums; }
   .out { color: var(--ink); } .in { color: var(--green); }
-  .actions { display: flex; gap: 8px; margin-top: 12px; align-items: center; }
+  .actions { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+  .card.editing { border-color: #cfe5df; background: #fbfefd; }
+  .totals { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; font-size: 12px; color: var(--muted); }
+  .stat b { display: block; font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .stat.in b { color: var(--green); }
+  .sample-note { font-size: 12px; color: var(--faint); margin-top: 12px; }
+  .stale table, .stale .totals { opacity: 0.45; }
   .error { color: var(--red); font-size: 12px; }
 
-  #chat { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+  #chat-panel { display: flex; flex-direction: column; height: calc(100vh - 240px); max-height: 900px; min-height: 460px; }
+  #chat { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; flex: 1; overflow-y: auto; padding-right: 4px; min-height: 0; }
   .msg-user { align-self: flex-end; background: var(--teal); color: #fff; padding: 9px 14px; border-radius: 16px 16px 4px 16px; max-width: 80%; }
   .msg-bot { line-height: 1.55; max-width: 100%; background: var(--bg); padding: 10px 14px; border-radius: 16px 16px 16px 4px; }
   .msg-bot p { margin: 0 0 8px; } .msg-bot p:last-child { margin-bottom: 0; } .msg-bot ul, .msg-bot ol { margin: 0 0 8px 20px; }
@@ -121,8 +139,11 @@
   .empty { color: var(--muted); padding: 8px 0; }
   footer { text-align: center; color: var(--faint); font-size: 12px; padding: 10px 0 24px; }
   footer a { color: var(--faint); }
-  @media (max-width: 860px) {
+  @media (max-width: 960px) {
     .layout { grid-template-columns: 1fr; }
+    .col-chat { position: static; }
+    #chat-panel { height: auto; max-height: none; }
+    #chat { max-height: 70vh; }
     .hero-body { grid-template-columns: 1fr; gap: 12px; }
     .big { font-size: 38px; }
   }
@@ -159,22 +180,19 @@
 </div>
 
 <div class="layout">
-  <aside>
-    <div>
-      <div class="label">Your accounts</div>
-      <ul id="files"><li class="note">No files yet</li></ul>
-    </div>
-    <div id="drop" role="button" tabindex="0">Drop a bank CSV here<br /><span class="note">or click to choose</span></div>
-    <input id="picker" type="file" accept=".csv" multiple hidden />
-    <button id="samples" class="primary" type="button">Try with sample data</button>
-    <p class="note">Sample data is synthetic. Don't upload statements you aren't allowed to share.</p>
-  </aside>
-
-  <main>
-    <section id="overview" hidden>
-      <div class="cat-head"><div class="label" id="ov-title">Where it went</div><div class="note" id="ov-sub"></div></div>
-      <div id="cats"></div>
-      <button class="more" id="more" type="button" hidden>Show all categories</button>
+  <div class="col-main">
+    <section id="accounts">
+      <div class="acc-head">
+        <div class="label">Your accounts</div>
+        <div class="note" id="acc-hint">Any bank's CSV export. You check how each one is read before it's used.</div>
+      </div>
+      <ul id="files"></ul>
+      <div class="acc-actions">
+        <div id="drop" role="button" tabindex="0">Drop a bank CSV here <span class="note">or click to choose</span></div>
+        <button id="samples" class="primary" type="button">Try with sample data</button>
+      </div>
+      <input id="picker" type="file" accept=".csv" multiple hidden />
+      <p class="note" style="margin-top: 8px">Sample data is synthetic. Don't upload statements you aren't allowed to share.</p>
     </section>
 
     <section id="review" hidden>
@@ -182,7 +200,15 @@
       <div id="cards"></div>
     </section>
 
-    <section>
+    <section id="overview" hidden>
+      <div class="cat-head"><div class="label" id="ov-title">Where it went</div><div class="note" id="ov-sub"></div></div>
+      <div id="cats"></div>
+      <button class="more" id="more" type="button" hidden>Show all categories</button>
+    </section>
+  </div>
+
+  <div class="col-chat">
+    <section id="chat-panel">
       <div class="label">Ask about your money <span class="muted">· every number is checked against your data</span></div>
       <div id="chat"><div class="empty" id="chat-empty">Add a file to start.</div></div>
       <div id="chips">
@@ -193,7 +219,7 @@
       </div>
       <form id="chat-input"><input id="msg" type="text" placeholder="Where did my money go in October?" autocomplete="off" /><button class="primary" id="send">Send</button></form>
     </section>
-  </main>
+  </div>
 </div>
 <footer><a href="/sandbox-test" target="_blank" rel="noopener">Sandbox self-test</a></footer>
 
@@ -237,14 +263,32 @@
     return sessionId;
   }
 
+  // Each account is a button: it reopens how the file was read, so the check isn't a one-time step.
   function renderFiles(files) {
     const list = $("files");
-    list.replaceChildren();
-    if (!files.length) return list.append(el("li", { class: "note", text: "No files yet" }));
-    for (const f of files) {
-      list.append(el("li", {}, el("span", { text: f.filename }),
-        el("span", { class: "pill " + (f.status === "confirmed" ? "ok" : "wait"), text: f.status === "confirmed" ? f.rows + " rows" : "check" })));
-    }
+    list.replaceChildren(...files.map((f) => {
+      const ok = f.status === "confirmed";
+      return el("li", {}, el("button", { type: "button", title: ok ? "See or fix how this file was read" : "Check how this file was read",
+                                         onclick: () => openFile(f.file_id) },
+        el("span", { class: "fn", text: f.filename }),
+        el("span", { class: "pill " + (ok ? "ok" : "wait"), text: ok ? "✓ " + f.rows + " rows" : "needs a check" })));
+    }));
+    const ready = files.some((f) => f.status === "confirmed");
+    $("accounts").classList.toggle("ready", ready);
+    $("acc-hint").textContent = ready ? "Click an account to see or fix how it was read." :
+      "Any bank's CSV export. You check how each one is read before it's used.";
+  }
+
+  async function openFile(fileId) {
+    const open = $("cards").querySelector(`[data-file="${fileId}"]`);
+    if (open) return open.scrollIntoView({ behavior: "smooth", block: "start" });
+    try {
+      const d = await api(`/api/file?session_id=${sessionId}&file_id=${fileId}`);
+      $("review").hidden = false;
+      const card = mappingCard(d);
+      $("cards").append(card);
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (err) { alertInline(err.message); }
   }
 
   const short = (n) => "$" + Math.round(Number(n)).toLocaleString("en-US");
@@ -273,7 +317,7 @@
       $("meter-fill").style.width = Math.min(100, Math.round(100 * share)) + "%";
       $("meter-fill").classList.toggle("over", share > 1);
       $("meter-cap").replaceChildren(el("b", { text: short(s.spent_last_month) }),
-        ` of ${short(s.income_last_month)} income spent · ` + (share > 1 ? `${short(s.spent_last_month - s.income_last_month)} over` : `${short(s.income_last_month - s.spent_last_month)} left`));
+        ` spent of ${short(s.income_last_month)} income received · ` + (share > 1 ? `${short(s.spent_last_month - s.income_last_month)} over` : `${short(s.income_last_month - s.spent_last_month)} left`));
     } else $("meter").hidden = true;
 
     renderTrend(s.monthly || []);
@@ -399,6 +443,7 @@
     $("chat").append(el("div", { class: "msg-user", text }));
     const thinking = el("div", { class: "thinking", text: "Looking at your transactions…" });
     $("chat").append(thinking);
+    $("chat").scrollTop = $("chat").scrollHeight;
     $("send").disabled = true; $("msg").value = "";
     try {
       const d = await api("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" },
@@ -411,6 +456,7 @@
       thinking.replaceWith(...d.tool_calls.map(toolRow), renderMarkdown(d.response), ...[check, u].filter(Boolean),
                            ...d.cards.map(renderCard).filter(Boolean));
     } catch (err) { thinking.textContent = "Couldn't reach the server: " + err.message; }
+    $("chat").scrollTop = $("chat").scrollHeight;
     $("send").disabled = false; $("msg").focus();
   }
 
@@ -426,9 +472,10 @@
     return s;
   }
 
-  // One card per uploaded file: the proposed mapping, editable, plus a preview of the result.
+  // One card per file: the proposed (or saved) mapping, editable. Every edit re-runs the preview and the totals,
+  // so the user sees the effect before confirming. Nothing is saved until "Looks right" / "Save changes".
   function mappingCard(up) {
-    const m = up.mapping, cols = up.columns;
+    const m = up.mapping, cols = up.columns, editing = up.status === "confirmed";
     const f = {
       account_name: el("input", { type: "text", name: "account_name", value: m.account_name }),
       account_type: select("account_type", ["checking", "credit_card"], m.account_type),
@@ -448,38 +495,78 @@
       single.forEach((n) => (n.hidden = !isSingle));
       split.forEach((n) => (n.hidden = isSingle));
     };
+    const current = () => Object.fromEntries(Object.entries(f).map(([k, n]) => [k, n.value === "" ? null : n.value]));
+
+    const totals = el("div", { class: "totals" });
+    const tbody = el("tbody");
+    const note = el("div", { class: "sample-note" });
+    const error = el("span", { class: "error" });
+    const fmtDate = (d) => d ? new Date(d + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "–";
+    function show(d) {
+      const t = d.totals;
+      totals.replaceChildren(
+        el("div", { class: "stat" }, "Money out", el("b", { text: money(t.out_total) }), `${t.out_rows.toLocaleString()} rows`),
+        el("div", { class: "stat in" }, "Money in", el("b", { text: money(t.in_total) }), `${t.in_rows.toLocaleString()} rows`),
+        el("div", { class: "stat" }, "Dates", el("b", { text: `${fmtDate(t.first_date)} – ${fmtDate(t.last_date)}` }), "first to last"));
+      tbody.replaceChildren(...d.preview.map((r) => el("tr", {},
+        el("td", { text: r.date }), el("td", { text: r.description }),
+        el("td", { class: "num " + r.direction, text: (r.direction === "out" ? "−" : "+") + money(r.amount) }))));
+      note.textContent = `${d.preview.length} sample rows of ${d.rows.toLocaleString()}: the biggest money out and in, then the earliest. ` +
+        "No need to check every row. If money in and out look swapped in the totals, change \"Money out is shown as\".";
+    }
+    show(up);
+
+    let timer = null, seq = 0;
+    const refresh = () => {
+      clearTimeout(timer);
+      card.classList.add("stale");
+      timer = setTimeout(async () => {
+        const mine = ++seq;
+        try {
+          const d = await api("/api/preview", { method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ session_id: sessionId, file_id: up.file_id, mapping: current() }) });
+          if (mine !== seq) return;            // a newer edit is on its way
+          error.textContent = ""; show(d); card.classList.remove("stale");
+        } catch (err) { if (mine === seq) error.textContent = err.message; }
+      }, 350);
+    };
+    for (const node of Object.values(f)) node.addEventListener(node.tagName === "INPUT" ? "input" : "change", refresh);
     f.amount_mode.addEventListener("change", sync);
 
-    const rows = up.preview.map((r) => el("tr", {},
-      el("td", { text: r.date }), el("td", { text: r.description }),
-      el("td", { class: "num " + r.direction, text: (r.direction === "out" ? "−" : "+") + money(r.amount) })));
-    const error = el("span", { class: "error" });
-    const card = el("div", { class: "card pending" },
-      el("h3", {}, up.filename + " ",
-        el("span", { class: "pill " + (up.mapping_source === "model" ? "ok" : "wait"),
-                     text: up.mapping_source === "model" ? "Read by the model" : "Read by rules" })),
-      el("div", { class: "sub", text: `${up.rows} rows, header on line ${up.header_row}.` + (m.note ? " " + m.note : "") }),
+    const source = up.mapping_source === "model" ? "Read by the model" : "Read by rules";
+    const card = el("div", { class: "card " + (editing ? "editing" : "pending"), "data-file": up.file_id },
+      el("h3", {}, (editing ? "How " + up.filename + " was read " : up.filename + " "),
+        el("span", { class: "pill " + (editing ? "ok" : up.mapping_source === "model" ? "ok" : "wait"),
+                     text: editing ? (up.mapping_edited ? "✓ checked, edited by you" : "✓ checked") : source })),
+      el("div", { class: "sub", text: `${up.rows.toLocaleString()} rows, header on line ${up.header_row}.` + (m.note ? " " + m.note : "") }),
       el("div", { class: "grid" },
         field("Account name", f.account_name), field("Account type", f.account_type),
         field("Date column", f.date_column), field("Description column", f.description_column),
         field("Amounts", f.amount_mode), ...single, ...split),
+      totals,
       el("table", {}, el("thead", {}, el("tr", {}, el("th", { text: "Date" }), el("th", { text: "Description" }), el("th", { class: "num", text: "Amount" }))),
-        el("tbody", {}, rows)),
+        tbody),
+      note,
       el("div", { class: "actions" },
-        el("button", { class: "primary", type: "button", text: "Looks right", onclick: async (e) => {
+        el("button", { class: "primary", type: "button", text: editing ? "Save changes" : "Looks right", onclick: async (e) => {
           e.target.disabled = true; error.textContent = "";
-          const mapping = Object.fromEntries(Object.entries(f).map(([k, n]) => [k, n.value === "" ? null : n.value]));
           try {
             const res = await api("/api/confirm", { method: "POST", headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ session_id: sessionId, file_id: up.file_id, mapping }) });
-            card.remove();
-            if (!$("cards").children.length) $("review").hidden = true;
+              body: JSON.stringify({ session_id: sessionId, file_id: up.file_id, mapping: current() }) });
+            closeCard(card);
             renderFiles(res.files); renderSummary(res.summary);
           } catch (err) { error.textContent = err.message; e.target.disabled = false; }
         } }),
-        el("span", { class: "note", text: "Change any field above if it's wrong." }), error));
+        editing ? el("button", { type: "button", text: "Close", onclick: () => closeCard(card) }) :
+                  el("span", { class: "note", text: "Change any field above if it's wrong." }),
+        error));
     sync();
     return card;
+  }
+
+  function closeCard(card) {
+    card.remove();
+    if (!$("cards").children.length) $("review").hidden = true;
   }
 
   function showUploads(uploads) {

@@ -105,3 +105,31 @@ def test_same_file_twice_rejected(session):
 def test_non_csv_rejected(session):
     with pytest.raises(ingest.IngestError):
         ingest.upload(session, "statement.pdf", b"%PDF-1.4")
+
+
+def test_reopen_and_live_preview(tmp_path, monkeypatch):
+    """A confirmed file can be reopened, and an edited mapping previews without saving anything."""
+    monkeypatch.setattr(ingest, "DATA_ROOT", tmp_path)
+    s = ingest.new_session_id()
+    up = ingest.upload(s, "amex_card.csv", (SAMPLES / "amex_card.csv").read_bytes())
+    assert up["totals"]["out_rows"] > up["totals"]["in_rows"] > 0      # charges out, payments and a refund in
+    assert any(r["direction"] == "in" for r in up["preview"])          # preview shows money in, not just the first rows
+    ingest.confirm(s, up["file_id"])
+    again = ingest.file_detail(s, up["file_id"])
+    assert again["status"] == "confirmed" and again["mapping"] == up["mapping"]
+    flipped = ingest.file_detail(s, up["file_id"], {**up["mapping"], "spending_sign": "negative"})
+    assert flipped["totals"]["in_total"] == up["totals"]["out_total"]  # a wrong sign shows up in the totals
+    assert ingest.file_detail(s, up["file_id"])["mapping"]["spending_sign"] == "positive"  # nothing was saved
+    with pytest.raises(ingest.IngestError):
+        ingest.file_detail(s, up["file_id"], {**up["mapping"], "account_type": "savings"})
+
+
+def test_confirm_marks_edited_only_when_changed(tmp_path, monkeypatch):
+    monkeypatch.setattr(ingest, "DATA_ROOT", tmp_path)
+    s = ingest.new_session_id()
+    up = ingest.upload(s, "amex_card.csv", (SAMPLES / "amex_card.csv").read_bytes())
+    form = {k: v for k, v in up["mapping"].items() if k != "note"}   # what the page sends
+    ingest.confirm(s, up["file_id"], form)
+    assert ingest.file_detail(s, up["file_id"])["mapping_edited"] is False
+    ingest.confirm(s, up["file_id"], {**form, "account_name": "My Amex"})
+    assert ingest.file_detail(s, up["file_id"])["mapping_edited"] is True

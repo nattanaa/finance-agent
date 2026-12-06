@@ -76,6 +76,24 @@ async def confirm(req: ConfirmRequest):
     return {**result, "summary": ingest.summary(req.session_id)}
 
 
+@app.get("/api/file")
+async def file_detail(session_id: str, file_id: str):
+    """Reopen one file's mapping card, also after it was confirmed: the user can check or fix it any time."""
+    return await run_in_threadpool(ingest.file_detail, session_id, file_id)
+
+
+class PreviewRequest(BaseModel):
+    session_id: str
+    file_id: str
+    mapping: dict
+
+
+@app.post("/api/preview")
+async def preview(req: PreviewRequest):
+    """The preview and totals for a mapping the user is still editing. Nothing is saved."""
+    return await run_in_threadpool(ingest.file_detail, req.session_id, req.file_id, req.mapping)
+
+
 @app.get("/api/files")
 def files(session_id: str):
     return {"files": ingest.list_files(session_id), "summary": ingest.summary(session_id)}

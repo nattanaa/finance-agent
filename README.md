@@ -11,19 +11,27 @@ Design doc: [DESIGN.md](DESIGN.md). All data in this repo is synthetic ([data/RE
 
 ## Try it: three tasks for graders
 
-Each task starts from a fresh page. Click **Start over** (top right) between tasks.
+Start from a fresh page: click **Start over** (top right) first. The page remembers your last session in this browser.
 
-### 1. Read three bank formats and confirm them
+### 1. Read three bank formats, check them, confirm them
 
-1. Click **Try with sample data**. Three cards appear, one per file (Chase checking, Amex, Capital One).
-2. Look at each card: the column choices, the "Read by the model" tag and the five-row preview. The three files
-   use three different conventions for money out (negative amounts, positive amounts, separate Debit/Credit
-   columns). Change a field if you like; nothing is used until you confirm.
-3. Click **Looks right** on all three.
+1. Click **Try with sample data**. Three cards appear under "Check how each file was read", one per file
+   (Chase checking, Amex, Capital One). The three files use three different conventions for money out
+   (negative amounts, positive amounts, separate Debit/Credit columns).
+2. Look at a card: the column choices, the "Read by the model" tag, the **Money out / Money in totals** for the
+   whole file and six sample rows (the biggest money out and in, then the earliest). You don't need to check
+   every row.
+3. Try a mistake on the **amex_card.csv** card: set "Money out is shown as" to **Negative numbers**. The totals
+   and rows update at once and money in jumps to about $5,300 over 207 rows, which is clearly wrong. Set it back
+   to **Positive numbers**. Nothing is saved until you confirm.
+4. Click **Looks right** on all three.
 
 **Expected:** the top of the page shows **$3,176.50 spent in November 2026**, 7% less than October, and
 "Where it went in November" lists **Rent** first at $1,650.00. The overview says **532 transactions**.
 Card payments (about $6,500 moved from checking to the cards over six months) are not counted as spending.
+
+5. Click **capone_card.csv** under "Your accounts". The card reopens as "How capone_card.csv was read":
+   the check isn't a one-time step. Click **Close** (or change something and **Save changes**).
 
 ### 2. Find subscriptions
 
@@ -52,7 +60,7 @@ Other things to try: drop `data/samples/hard/boa_checking.csv` (header on line 7
 | Concept | Where |
 |---|---|
 | **Structured output** | `ingest.py` `propose_mapping` (column mapping as a Pydantic schema), `categorize.py` (merchant labels in batches of 60), `llm.py` (one retry with the validation error, rules fallback) |
-| **Human in the loop** | Mapping card in `index.html` + `POST /api/confirm` in `app.py`: a file is not used until the user confirms or edits how it was read |
+| **Human in the loop** | Mapping card in `index.html`; `POST /api/preview` (live totals and sample rows while editing, nothing saved), `POST /api/confirm`, `GET /api/file` (reopen a confirmed file) in `app.py`; `ingest.file_detail`, `ingest.confirm`. A file is not used until the user confirms or edits how it was read, and can be reopened any time |
 | **Text2SQL** | `run_sql` in `agent.py`, `tools.py` `query`; schema, accounts, dates and category values in the prompt, example queries |
 | **Permissions on data access** | `tools.py` `connect` (one DuckDB file per user, opened read-only, external access off, config locked), `check_sql` (SELECT/WITH only), 100-row cap |
 | **Guardrails** | `agent.py`: `no_investment_advice` (input guardrail, tripwire), `read_only_sql` (tool input guardrail, rejects and tells the model why) |
@@ -131,7 +139,7 @@ The investment guardrail costs nothing: it runs before the model.
 uv sync
 gcloud auth application-default login     # Gemini on Vertex AI
 uv run app.py                             # http://localhost:8000
-uv run pytest                             # 54 tests, no model needed
+uv run pytest                             # 56 tests, no model needed
 ```
 
 `MONEYLENS_FAKE_LLM=1` runs without Gemini (rules for mapping and categories; chat needs the model).

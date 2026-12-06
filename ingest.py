@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Literal
 
 import duckdb
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 from categorize import categorize, description_key
 from llm import LLMUnavailable, llm_json
@@ -247,17 +247,55 @@ def upload(session_id: str, filename: str, content: bytes) -> dict:
     meta[file_id] = {"filename": Path(filename).name, "sha256": digest, "status": "pending", "rows": prof["rows"],
                      "header_row": header_row, "profile": prof, "mapping": mapping.model_dump(), "mapping_source": source}
     _save_files_meta(session_id, meta)
-    return {"file_id": file_id, "filename": Path(filename).name, "header_row": header_row + 1,
-            "rows": prof["rows"], "columns": [c["name"] for c in prof["columns"]],
-            "mapping": mapping.model_dump(), "mapping_source": source,
-            "preview": preview(session_id, file_id, mapping)}
+    return file_detail(session_id, file_id)
 
 
-def preview(session_id: str, file_id: str, mapping: ColumnMapping, n: int = 5) -> list[dict]:
-    """First rows as they would be stored, so the user can check money in/out before confirming."""
+def preview(session_id: str, file_id: str, mapping: ColumnMapping, n: int = 6) -> list[dict]:
+    """A few rows as they would be stored, picked to be worth checking: the biggest money out, the biggest
+    money in, and the first rows by date. Shown in date order."""
     with duckdb.connect() as con:
-        rows = con.execute(_mapped_sql(session_id, file_id, mapping) + f" ORDER BY date LIMIT {n}").fetchall()
-    return [{"date": str(r[0]), "description": r[1], "amount": r[2], "direction": r[3]} for r in rows]
+        rows = con.execute(_mapped_sql(session_id, file_id, mapping) + " ORDER BY date").fetchall()
+    outs = sorted((r for r in rows if r[3] == "out"), key=lambda r: -r[2])
+    ins = sorted((r for r in rows if r[3] == "in"), key=lambda r: -r[2])
+    picked = []
+    for r in outs[:2] + ins[:2] + rows:  # rows: fill the rest with the earliest ones
+        if r not in picked:
+            picked.append(r)
+        if len(picked) == n:
+            break
+    picked.sort(key=lambda r: (r[0], -r[2]))
+    return [{"date": str(r[0]), "description": r[1], "amount": r[2], "direction": r[3]} for r in picked]
+
+
+def preview_totals(session_id: str, file_id: str, mapping: ColumnMapping) -> dict:
+    """Money in and out over the whole file: the quickest way to spot a flipped sign."""
+    with duckdb.connect() as con:
+        out_n, out_sum, in_n, in_sum, first, last = con.execute(f"""
+            SELECT count(*) FILTER (WHERE direction = 'out'), round(coalesce(sum(amount) FILTER (WHERE direction = 'out'), 0), 2),
+                   count(*) FILTER (WHERE direction = 'in'), round(coalesce(sum(amount) FILTER (WHERE direction = 'in'), 0), 2),
+                   min(date)::VARCHAR, max(date)::VARCHAR
+            FROM ({_mapped_sql(session_id, file_id, mapping)})""").fetchone()
+    return {"out_rows": out_n, "out_total": out_sum, "in_rows": in_n, "in_total": in_sum, "first_date": first, "last_date": last}
+
+
+def file_detail(session_id: str, file_id: str, mapping: dict | None = None) -> dict:
+    """Everything the mapping card shows, for the stored mapping or for one the user is editing.
+    Used after upload, when reopening a confirmed file, and to refresh the preview as fields change."""
+    meta = _files_meta(session_id)
+    if file_id not in meta:
+        raise IngestError("Unknown file. Upload it again.")
+    f = meta[file_id]
+    try:
+        m = ColumnMapping.model_validate(mapping or f["mapping"])
+    except ValidationError as e:
+        raise IngestError("That combination of fields isn't valid: " + "; ".join(x["msg"] for x in e.errors())) from e
+    problems = validate_mapping(m, {c["name"] for c in f["profile"]["columns"]})
+    if problems:
+        raise IngestError(" ".join(problems))
+    return {"file_id": file_id, "filename": f["filename"], "status": f["status"], "header_row": f["header_row"] + 1,
+            "rows": f["rows"], "columns": [c["name"] for c in f["profile"]["columns"]],
+            "mapping": m.model_dump(), "mapping_source": f["mapping_source"], "mapping_edited": f.get("mapping_edited", False),
+            "preview": preview(session_id, file_id, m), "totals": preview_totals(session_id, file_id, m)}
 
 
 def confirm(session_id: str, file_id: str, mapping: dict | None = None) -> dict:
@@ -265,12 +303,19 @@ def confirm(session_id: str, file_id: str, mapping: dict | None = None) -> dict:
     meta = _files_meta(session_id)
     if file_id not in meta:
         raise IngestError("Unknown file. Upload it again.")
-    m = ColumnMapping.model_validate(mapping or meta[file_id]["mapping"])
+    saved = meta[file_id]["mapping"]
+    try:
+        # Fields the form doesn't send (the model's note) keep their saved value.
+        m = ColumnMapping.model_validate({**saved, **(mapping or {})})
+    except ValidationError as e:
+        raise IngestError("That combination of fields isn't valid: " + "; ".join(x["msg"] for x in e.errors())) from e
     problems = validate_mapping(m, {c["name"] for c in meta[file_id]["profile"]["columns"]})
     if problems:
         raise IngestError(" ".join(problems))
-    meta[file_id].update(status="confirmed", mapping=m.model_dump(),
-                         mapping_edited=mapping is not None and mapping != meta[file_id]["mapping"])
+    # "Edited" means different from what the model (or rules) first proposed, ignoring the note.
+    proposed = ColumnMapping.model_validate(meta[file_id].get("proposed", saved))
+    meta[file_id].update(status="confirmed", mapping=m.model_dump(), proposed=proposed.model_dump(),
+                         mapping_edited=m.model_dump(exclude={"note"}) != proposed.model_dump(exclude={"note"}))
     _save_files_meta(session_id, meta)
     return rebuild(session_id)
 
