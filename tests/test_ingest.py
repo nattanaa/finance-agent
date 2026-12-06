@@ -95,6 +95,13 @@ def test_bad_session_id_rejected():
         ingest.session_dir("../../etc")
 
 
+def test_same_file_twice_rejected(session):
+    content = (SAMPLES / "amex_card.csv").read_bytes()
+    ingest.upload(session, "amex_card.csv", content)
+    with pytest.raises(ingest.IngestError):
+        ingest.upload(session, "amex_copy.csv", content)
+
+
 def test_non_csv_rejected(session):
     with pytest.raises(ingest.IngestError):
         ingest.upload(session, "statement.pdf", b"%PDF-1.4")

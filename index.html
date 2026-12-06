@@ -194,9 +194,10 @@
       el("td", { class: "num " + r.direction, text: (r.direction === "out" ? "−" : "+") + money(r.amount) })));
     const error = el("span", { class: "error" });
     const card = el("div", { class: "card pending" },
-      el("h3", { text: up.filename }),
-      el("div", { class: "sub", text: `${up.rows} rows, header on line ${up.header_row}. Read by ${up.mapping_source === "model" ? "the model" : "rules"}.` +
-        (m.note ? " " + m.note : "") }),
+      el("h3", {}, up.filename + " ",
+        el("span", { class: "pill " + (up.mapping_source === "model" ? "ok" : "wait"),
+                     text: up.mapping_source === "model" ? "Read by the model" : "Read by rules" })),
+      el("div", { class: "sub", text: `${up.rows} rows, header on line ${up.header_row}.` + (m.note ? " " + m.note : "") }),
       el("div", { class: "grid" },
         field("Account name", f.account_name), field("Account type", f.account_type),
         field("Date column", f.date_column), field("Description column", f.description_column),
@@ -242,7 +243,9 @@
     try {
       await ensureSession();
       const form = new FormData(); form.append("session_id", sessionId);
-      showUploads((await api("/api/samples", { method: "POST", body: form })).uploads);
+      const { uploads } = await api("/api/samples", { method: "POST", body: form });
+      if (!uploads.length) alertInline("The sample files are already added.");
+      else showUploads(uploads);
     } catch (err) { alertInline(err.message); }
     e.target.disabled = false;
   });

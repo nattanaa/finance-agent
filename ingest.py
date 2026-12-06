@@ -10,6 +10,7 @@ Each user (session) gets a folder with its own DuckDB file. The agent later open
 """
 
 import csv
+import hashlib
 import io
 import json
 import re
@@ -224,6 +225,11 @@ def upload(session_id: str, filename: str, content: bytes) -> dict:
         raise IngestError("Upload a .csv file exported from your bank.")
     if len(content) > MAX_UPLOAD_BYTES:
         raise IngestError("That file is over 5 MB. Export a shorter date range.")
+    digest = hashlib.sha256(content).hexdigest()
+    same = next((f for f in _files_meta(session_id).values() if f.get("sha256") == digest), None)
+    if same:
+        # Same bytes twice would count every transaction twice.
+        raise IngestError(f"This file is already added as {same['filename']}.")
     try:
         text = content.decode("utf-8-sig")
     except UnicodeDecodeError:
@@ -238,7 +244,7 @@ def upload(session_id: str, filename: str, content: bytes) -> dict:
     d = session_dir(session_id)
     (d / "raw" / f"{file_id}.csv").write_text(text)
     meta = _files_meta(session_id)
-    meta[file_id] = {"filename": Path(filename).name, "status": "pending", "rows": prof["rows"],
+    meta[file_id] = {"filename": Path(filename).name, "sha256": digest, "status": "pending", "rows": prof["rows"],
                      "header_row": header_row, "profile": prof, "mapping": mapping.model_dump(), "mapping_source": source}
     _save_files_meta(session_id, meta)
     return {"file_id": file_id, "filename": Path(filename).name, "header_row": header_row + 1,

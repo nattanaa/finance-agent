@@ -56,7 +56,10 @@ async def upload(session_id: str = Form(...), file: UploadFile = File(...)):
 async def load_samples(session_id: str = Form(...)):
     """'Try with sample data': upload the synthetic files. The user still confirms each mapping."""
     def run():
-        return [ingest.upload(session_id, name, (ROOT / "data" / "samples" / name).read_bytes()) for name in SAMPLE_FILES]
+        have = {f["filename"] for f in ingest.list_files(session_id)}
+        # Clicking twice must not add the same files twice.
+        return [ingest.upload(session_id, name, (ROOT / "data" / "samples" / name).read_bytes())
+                for name in SAMPLE_FILES if name not in have]
     return {"uploads": await run_in_threadpool(run)}
 
 
