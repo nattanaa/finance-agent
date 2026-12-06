@@ -1,0 +1,295 @@
+{
+  "period": {
+    "start": "2026-06-01",
+    "end": "2026-11-30"
+  },
+  "categories": [
+    "Income",
+    "Rent",
+    "Utilities",
+    "Groceries",
+    "Coffee",
+    "Dining",
+    "Food Delivery",
+    "Transportation",
+    "Shopping",
+    "Subscriptions",
+    "Health & Fitness",
+    "Travel",
+    "Education",
+    "Transfer",
+    "Fees"
+  ],
+  "spending_by_month_category": {
+    "2026-06": {
+      "Coffee": 100.21,
+      "Dining": 194.68,
+      "Food Delivery": 42.57,
+      "Groceries": 440.09,
+      "Health & Fitness": 15.0,
+      "Rent": 1650.0,
+      "Shopping": 165.0,
+      "Subscriptions": 57.47,
+      "Transportation": 169.42,
+      "Utilities": 103.0
+    },
+    "2026-07": {
+      "Coffee": 120.21,
+      "Dining": 217.96,
+      "Fees": 3.12,
+      "Food Delivery": 97.17,
+      "Groceries": 372.39,
+      "Health & Fitness": 15.0,
+      "Rent": 1650.0,
+      "Shopping": 207.15,
+      "Subscriptions": 57.47,
+      "Transportation": 121.8,
+      "Utilities": 96.36
+    },
+    "2026-08": {
+      "Coffee": 88.48,
+      "Dining": 173.19,
+      "Food Delivery": 90.55,
+      "Groceries": 441.39,
+      "Health & Fitness": 15.0,
+      "Rent": 1650.0,
+      "Shopping": 125.71,
+      "Subscriptions": 57.47,
+      "Transportation": 84.1,
+      "Travel": 798.55,
+      "Utilities": 109.32
+    },
+    "2026-09": {
+      "Coffee": 99.67,
+      "Dining": 323.94,
+      "Education": 142.87,
+      "Food Delivery": 116.08,
+      "Groceries": 530.8,
+      "Health & Fitness": 15.0,
+      "Rent": 1650.0,
+      "Shopping": 275.13,
+      "Subscriptions": 48.48,
+      "Transportation": 157.0,
+      "Utilities": 109.2
+    },
+    "2026-10": {
+      "Coffee": 69.38,
+      "Dining": 273.12,
+      "Food Delivery": 192.23,
+      "Groceries": 392.03,
+      "Health & Fitness": 15.0,
+      "Rent": 1650.0,
+      "Shopping": 233.98,
+      "Subscriptions": 71.47,
+      "Transportation": 157.6,
+      "Utilities": 122.2
+    },
+    "2026-11": {
+      "Coffee": 90.59,
+      "Dining": 226.66,
+      "Food Delivery": 226.65,
+      "Groceries": 323.03,
+      "Health & Fitness": 15.0,
+      "Rent": 1650.0,
+      "Shopping": 209.46,
+      "Subscriptions": 71.47,
+      "Transportation": 92.8,
+      "Utilities": 116.49
+    }
+  },
+  "spending_by_account_month_category": {
+    "amex": {
+      "2026-06": {
+        "Coffee": 100.21,
+        "Dining": 194.68,
+        "Groceries": 440.09,
+        "Shopping": 98.69,
+        "Subscriptions": 37.47
+      },
+      "2026-07": {
+        "Coffee": 120.21,
+        "Dining": 217.96,
+        "Fees": 3.12,
+        "Groceries": 372.39,
+        "Shopping": 94.23,
+        "Subscriptions": 37.47
+      },
+      "2026-08": {
+        "Coffee": 88.48,
+        "Dining": 173.19,
+        "Groceries": 441.39,
+        "Shopping": 125.71,
+        "Subscriptions": 37.47
+      },
+      "2026-09": {
+        "Coffee": 99.67,
+        "Dining": 323.94,
+        "Groceries": 530.8,
+        "Shopping": 210.21,
+        "Subscriptions": 28.48
+      },
+      "2026-10": {
+        "Coffee": 69.38,
+        "Dining": 273.12,
+        "Groceries": 392.03,
+        "Subscriptions": 28.48
+      },
+      "2026-11": {
+        "Coffee": 90.59,
+        "Dining": 226.66,
+        "Groceries": 323.03,
+        "Shopping": 91.63,
+        "Subscriptions": 28.48
+      }
+    },
+    "capone": {
+      "2026-06": {
+        "Food Delivery": 42.57,
+        "Shopping": 66.31,
+        "Subscriptions": 20.0,
+        "Transportation": 169.42
+      },
+      "2026-07": {
+        "Food Delivery": 97.17,
+        "Shopping": 112.92,
+        "Subscriptions": 20.0,
+        "Transportation": 121.8
+      },
+      "2026-08": {
+        "Food Delivery": 90.55,
+        "Subscriptions": 20.0,
+        "Transportation": 84.1,
+        "Travel": 798.55
+      },
+      "2026-09": {
+        "Food Delivery": 116.08,
+        "Shopping": 64.92,
+        "Subscriptions": 20.0,
+        "Transportation": 157.0
+      },
+      "2026-10": {
+        "Food Delivery": 192.23,
+        "Shopping": 233.98,
+        "Subscriptions": 42.99,
+        "Transportation": 157.6
+      },
+      "2026-11": {
+        "Food Delivery": 226.65,
+        "Shopping": 117.83,
+        "Subscriptions": 42.99,
+        "Transportation": 92.8
+      }
+    },
+    "checking": {
+      "2026-06": {
+        "Health & Fitness": 15.0,
+        "Rent": 1650.0,
+        "Utilities": 103.0
+      },
+      "2026-07": {
+        "Health & Fitness": 15.0,
+        "Rent": 1650.0,
+        "Utilities": 96.36
+      },
+      "2026-08": {
+        "Health & Fitness": 15.0,
+        "Rent": 1650.0,
+        "Utilities": 109.32
+      },
+      "2026-09": {
+        "Education": 142.87,
+        "Health & Fitness": 15.0,
+        "Rent": 1650.0,
+        "Utilities": 109.2
+      },
+      "2026-10": {
+        "Health & Fitness": 15.0,
+        "Rent": 1650.0,
+        "Utilities": 122.2
+      },
+      "2026-11": {
+        "Health & Fitness": 15.0,
+        "Rent": 1650.0,
+        "Utilities": 116.49
+      }
+    }
+  },
+  "total_spending": 19197.16,
+  "total_income": 18850.0,
+  "transfers_excluded": 11933.8,
+  "subscriptions": [
+    {
+      "merchant": "Netflix",
+      "account": "amex",
+      "file": "amex_card.csv",
+      "first_charge": "2026-06-05",
+      "last_charge": "2026-11-05",
+      "active": true,
+      "current_price": 15.49,
+      "price_changes": [],
+      "started_during_period": false
+    },
+    {
+      "merchant": "Spotify",
+      "account": "amex",
+      "file": "amex_card.csv",
+      "first_charge": "2026-06-12",
+      "last_charge": "2026-11-12",
+      "active": true,
+      "current_price": 12.99,
+      "price_changes": [
+        {
+          "date": "2026-09-12",
+          "from": 11.99,
+          "to": 12.99
+        }
+      ],
+      "started_during_period": false
+    },
+    {
+      "merchant": "OpenAI",
+      "account": "capone",
+      "file": "capone_card.csv",
+      "first_charge": "2026-06-18",
+      "last_charge": "2026-11-18",
+      "active": true,
+      "current_price": 20.0,
+      "price_changes": [],
+      "started_during_period": false
+    },
+    {
+      "merchant": "Adobe",
+      "account": "capone",
+      "file": "capone_card.csv",
+      "first_charge": "2026-10-03",
+      "last_charge": "2026-11-03",
+      "active": true,
+      "current_price": 22.99,
+      "price_changes": [],
+      "started_during_period": true
+    },
+    {
+      "merchant": "Planet Fitness",
+      "account": "checking",
+      "file": "chase_checking.csv",
+      "first_charge": "2026-06-17",
+      "last_charge": "2026-11-17",
+      "active": true,
+      "current_price": 15.0,
+      "price_changes": [],
+      "started_during_period": false
+    },
+    {
+      "merchant": "Hulu",
+      "account": "amex",
+      "file": "amex_card.csv",
+      "first_charge": "2026-06-22",
+      "last_charge": "2026-08-22",
+      "active": false,
+      "current_price": 9.99,
+      "price_changes": [],
+      "started_during_period": false
+    }
+  ],
+  "active_subscriptions_monthly_total": 86.47
+}

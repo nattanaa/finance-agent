@@ -4,6 +4,7 @@ Cloud Run entrypoint:  uvicorn app:app --host 0.0.0.0 --port $PORT
 Local:                 uv run app.py   ->  http://localhost:8000
 """
 
+import json
 import os
 from pathlib import Path
 
@@ -78,6 +79,31 @@ async def confirm(req: ConfirmRequest):
 @app.get("/api/files")
 def files(session_id: str):
     return {"files": ingest.list_files(session_id), "summary": ingest.summary(session_id)}
+
+
+# --- Chat ---------------------------------------------------------------------------
+
+class ChatRequest(BaseModel):
+    session_id: str
+    message: str
+
+
+@app.post("/api/chat")
+async def chat(req: ChatRequest):
+    import chat as chat_mod  # imports the agent (and LiteLLM) only when someone chats
+    ingest.session_dir(req.session_id)  # validates the id
+    result = await chat_mod.answer(req.session_id, req.message)
+    # One log line per answer: Cloud Run logs then give tokens and cost per request.
+    print(json.dumps({"event": "chat", "usage": result["usage"], "tools": [c["name"] for c in result["tool_calls"]]}), flush=True)
+    return result
+
+
+@app.post("/api/clear-chat")
+async def clear_chat(session_id: str = Form(...)):
+    from agents import SQLiteSession
+    ingest.session_dir(session_id)  # validates the id
+    await SQLiteSession(session_id, str(ingest.DATA_ROOT / "conversations.db")).clear_session()
+    return {"status": "ok"}
 
 
 # --- Diagnostics -------------------------------------------------------------------

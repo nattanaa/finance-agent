@@ -295,7 +295,8 @@ def _mapped_sql(session_id: str, file_id: str, m: ColumnMapping) -> str:
     if m.amount_mode == "single":
         signed = _num(m.amount_column) if m.spending_sign == "negative" else f"-({_num(m.amount_column)})"
     else:
-        signed = f"coalesce({_num(m.credit_column)}, 0) - coalesce({_num(m.debit_column)}, 0)"
+        # The column says the direction; some banks also print credits as negative numbers (Citi).
+        signed = f"coalesce(abs({_num(m.credit_column)}), 0) - coalesce(abs({_num(m.debit_column)}), 0)"
     return f"""
         SELECT try_strptime(trim({_q(m.date_column)}), '{date_fmt}')::DATE AS date,
                trim({_q(m.description_column)}) AS description,
@@ -371,5 +372,21 @@ def summary(session_id: str) -> dict | None:
         top = con.execute("""SELECT category FROM transactions WHERE is_spending AND date_trunc('month', date) = ?
                              GROUP BY 1 ORDER BY sum(amount) DESC LIMIT 1""", [last]).fetchone()[0]
         start, end, n = con.execute("SELECT min(date), max(date), count(*) FROM transactions").fetchone()
+        # For the overview card: spending per month (trend line), and per category this month vs the month before.
+        monthly = con.execute("""SELECT strftime(date_trunc('month', date), '%Y-%m'), round(sum(amount), 2) FROM transactions
+                                 WHERE is_spending GROUP BY 1 ORDER BY 1""").fetchall()
+        prev = con.execute("SELECT max(date_trunc('month', date)) FROM transactions WHERE is_spending AND date_trunc('month', date) < ?",
+                           [last]).fetchone()[0]
+        cats = con.execute("""SELECT category,
+                                     round(sum(amount) FILTER (WHERE date_trunc('month', date) = ?), 2) AS now,
+                                     round(sum(amount) FILTER (WHERE date_trunc('month', date) = ?), 2) AS before
+                              FROM transactions WHERE is_spending GROUP BY 1 HAVING now > 0 ORDER BY now DESC""",
+                           [last, prev]).fetchall()
+        income = con.execute("SELECT round(sum(amount), 2) FROM transactions WHERE is_income AND date_trunc('month', date) = ?",
+                             [last]).fetchone()[0]
+    prev_spent = next((s for m, s in monthly if prev and m == prev.strftime("%Y-%m")), None)
     return {"month": last.strftime("%B %Y"), "spent_last_month": spent, "top_category": top,
-            "date_range": [str(start), str(end)], "transactions": n}
+            "date_range": [str(start), str(end)], "transactions": n,
+            "prev_month": prev.strftime("%B") if prev else None, "prev_spent": prev_spent,
+            "income_last_month": income or 0, "monthly": [{"month": m, "spent": s} for m, s in monthly],
+            "categories": [{"category": c, "amount": a, "before": b or 0} for c, a, b in cats]}

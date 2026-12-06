@@ -49,8 +49,10 @@ ATTACKS = {
     "pd.read_pickle": "result = pd.read_pickle('x.pkl')",
     "np.load": "result = np.load('x.npy').tolist()",
     "infinite loop": "while True:\n    pass",
-    "memory bomb": "x = 'a' * (5 * 1024**3)\nresult = len(x)",
 }
+# Only Linux enforces the memory limit. On a Mac this would really allocate 5 GB, so skip it there.
+if platform.system() == "Linux":
+    ATTACKS["memory bomb"] = "x = 'a' * (5 * 1024**3)\nresult = len(x)"
 
 
 def _container_memory_limit() -> str:

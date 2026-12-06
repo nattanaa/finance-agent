@@ -13,10 +13,12 @@ dependencies = [
     "pydantic>=2.7",
     "litellm>=1.50",
     "google-cloud-aiplatform>=1.40",
+    "openai-agents[litellm]>=0.23",
 ]
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
+asyncio_mode = "auto"

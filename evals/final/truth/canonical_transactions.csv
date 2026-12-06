@@ -1,0 +1,535 @@
+file,date,account,description,merchant,category,amount,is_spending,is_income,is_subscription
+amex_card.csv,2026-06-01,amex,STARBUCKS STORE 11843 NEW YORK NY,Starbucks,Coffee,5.93,True,False,False
+capone_card.csv,2026-06-01,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-06-01,capone,UBER   *TRIP HELP.UBER.COM CA,Uber,Transportation,30.25,True,False,False
+chase_checking.csv,2026-06-01,checking,Zelle payment to J. Rivera JPM994803493,Rent (Zelle),Rent,1650.0,True,False,False
+amex_card.csv,2026-06-02,amex,WESTSIDE MARKET NYC 2840 NEW YORK NY,Westside Market,Groceries,40.0,True,False,False
+capone_card.csv,2026-06-02,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-06-02,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-06-03,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,6.38,True,False,False
+capone_card.csv,2026-06-03,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-06-03,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-06-04,amex,SQ *BLUE BOTTLE COFFE New York NY,Blue Bottle Coffee,Coffee,6.78,True,False,False
+capone_card.csv,2026-06-04,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-06-04,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-06-05,amex,NETFLIX.COM 866-579-7172 CA,Netflix,Subscriptions,15.49,True,False,True
+amex_card.csv,2026-06-05,amex,STARBUCKS STORE 11843 NEW YORK NY,Starbucks,Coffee,4.75,True,False,False
+amex_card.csv,2026-06-05,amex,TST* XI AN FAMOUS FOODS NEW YORK NY,Xi'an Famous Foods,Dining,41.87,True,False,False
+capone_card.csv,2026-06-05,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-06-05,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-06-05,checking,COLUMBIA UNIV    PAYROLL    PPD ID: 1135562401,Columbia University,Income,1450.0,False,True,False
+capone_card.csv,2026-06-06,capone,DOORDASH*THAI MARKET WWW.DOORDASH. CA,DoorDash,Food Delivery,23.8,True,False,False
+capone_card.csv,2026-06-06,capone,UBER   *TRIP HELP.UBER.COM CA,Uber,Transportation,31.87,True,False,False
+amex_card.csv,2026-06-08,amex,SQ *BLUE BOTTLE COFFE New York NY,Blue Bottle Coffee,Coffee,5.96,True,False,False
+capone_card.csv,2026-06-08,capone,GRUBHUB*CHIPOTLEMEXICAN GRUBHUB.COM IL,Grubhub,Food Delivery,18.77,True,False,False
+capone_card.csv,2026-06-08,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-06-08,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-06-09,amex,SWEETGREEN COLUMBIA NEW YORK NY,Sweetgreen,Dining,44.77,True,False,False
+amex_card.csv,2026-06-09,amex,WHOLEFDS UWS 10187 NEW YORK NY,Whole Foods,Groceries,93.47,True,False,False
+capone_card.csv,2026-06-09,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-06-09,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-06-09,checking,CON ED OF NY     INTELL CK  PPD ID: 9000325350,Con Edison,Utilities,58.0,True,False,False
+amex_card.csv,2026-06-10,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,7.37,True,False,False
+amex_card.csv,2026-06-11,amex,TST* XI AN FAMOUS FOODS NEW YORK NY,Xi'an Famous Foods,Dining,46.89,True,False,False
+capone_card.csv,2026-06-11,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-06-11,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-06-12,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,6.71,True,False,False
+amex_card.csv,2026-06-12,amex,KORONET PIZZA NEW YORK NY,Koronet Pizza,Dining,37.68,True,False,False
+amex_card.csv,2026-06-12,amex,Spotify USA 877-778-1161 NY,Spotify,Subscriptions,11.99,True,False,True
+capone_card.csv,2026-06-12,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-06-12,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-06-13,amex,AMZN Mktp US*D00WANQD8 Amzn.com/bill WA,Amazon,Shopping,64.67,True,False,False
+amex_card.csv,2026-06-13,amex,WESTSIDE MARKET NYC 2840 NEW YORK NY,Westside Market,Groceries,61.42,True,False,False
+capone_card.csv,2026-06-14,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-06-14,capone,UNIQLO USA LLC NEW YORK NY,Uniqlo,Shopping,66.31,True,False,False
+chase_checking.csv,2026-06-14,checking,VERIZON WIRELESS PAYMENTS  PPD ID: 4223344794,Verizon,Utilities,45.0,True,False,False
+amex_card.csv,2026-06-15,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,6.69,True,False,False
+capone_card.csv,2026-06-15,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-06-15,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-06-16,amex,KEY FOOD SUPERMARKET #1123 NEW YORK NY,Key Food,Groceries,81.21,True,False,False
+amex_card.csv,2026-06-16,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,4.52,True,False,False
+capone_card.csv,2026-06-16,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-06-16,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-06-17,amex,SQ *BLUE BOTTLE COFFE New York NY,Blue Bottle Coffee,Coffee,4.76,True,False,False
+chase_checking.csv,2026-06-17,checking,PLANET FITNESS CLUB FEES 844-880-7180 NH,Planet Fitness,Health & Fitness,15.0,True,False,True
+amex_card.csv,2026-06-18,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,7.45,True,False,False
+capone_card.csv,2026-06-18,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-06-18,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-06-18,capone,OPENAI *CHATGPT SUBSCR OPENAI.COM CA,OpenAI,Subscriptions,20.0,True,False,True
+amex_card.csv,2026-06-19,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,4.67,True,False,False
+capone_card.csv,2026-06-19,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-06-19,checking,COLUMBIA UNIV    PAYROLL    PPD ID: 1135562401,Columbia University,Income,1450.0,False,True,False
+amex_card.csv,2026-06-20,amex,TRADER JOE S #540 QPS NEW YORK NY,Trader Joe's,Groceries,79.09,True,False,False
+amex_card.csv,2026-06-22,amex,HULU 877-8244858 CA,Hulu,Subscriptions,9.99,True,False,True
+amex_card.csv,2026-06-22,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,5.47,True,False,False
+capone_card.csv,2026-06-22,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-06-22,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-06-23,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,6.71,True,False,False
+capone_card.csv,2026-06-24,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-06-24,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-06-25,amex,SQ *BLUE BOTTLE COFFE New York NY,Blue Bottle Coffee,Coffee,7.19,True,False,False
+capone_card.csv,2026-06-25,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-06-25,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-06-25,checking,AMERICAN EXPRESS ACH PMT   A4164 WEB ID: 2005032111,Amex card payment,Transfer,400.15,False,False,False
+amex_card.csv,2026-06-26,amex,ONLINE PAYMENT - THANK YOU,Card payment,Transfer,400.15,False,False,False
+amex_card.csv,2026-06-26,amex,SHAKE SHACK 1172 NEW YORK NY,Shake Shack,Dining,23.47,True,False,False
+amex_card.csv,2026-06-26,amex,SQ *BLUE BOTTLE COFFE New York NY,Blue Bottle Coffee,Coffee,4.12,True,False,False
+amex_card.csv,2026-06-26,amex,TARGET        00027524 NEW YORK NY,Target,Shopping,34.02,True,False,False
+capone_card.csv,2026-06-26,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-06-27,amex,WHOLEFDS UWS 10187 NEW YORK NY,Whole Foods,Groceries,28.4,True,False,False
+chase_checking.csv,2026-06-27,checking,CAPITAL ONE      MOBILE PMT PPD ID: 9279744991,Capone card payment,Transfer,531.93,False,False,False
+capone_card.csv,2026-06-28,capone,CAPITAL ONE MOBILE PYMT,Card payment,Transfer,531.93,False,False,False
+capone_card.csv,2026-06-28,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-06-29,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-06-29,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-06-30,amex,KEY FOOD SUPERMARKET #1123 NEW YORK NY,Key Food,Groceries,56.5,True,False,False
+amex_card.csv,2026-06-30,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,4.75,True,False,False
+capone_card.csv,2026-06-30,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-06-30,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-07-01,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,6.63,True,False,False
+amex_card.csv,2026-07-01,amex,UNIQLO USA LLC NEW YORK NY,Uniqlo,Shopping,94.23,True,False,False
+capone_card.csv,2026-07-01,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-07-01,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-07-01,checking,Zelle payment to J. Rivera JPM993295844,Rent (Zelle),Rent,1650.0,True,False,False
+capone_card.csv,2026-07-02,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-07-02,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-07-03,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,7.45,True,False,False
+amex_card.csv,2026-07-03,amex,TST* XI AN FAMOUS FOODS NEW YORK NY,Xi'an Famous Foods,Dining,35.06,True,False,False
+capone_card.csv,2026-07-03,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-07-03,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-07-03,checking,COLUMBIA UNIV    PAYROLL    PPD ID: 1135562401,Columbia University,Income,1450.0,False,True,False
+amex_card.csv,2026-07-04,amex,KEY FOOD SUPERMARKET #1123 NEW YORK NY,Key Food,Groceries,76.01,True,False,False
+capone_card.csv,2026-07-04,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-07-05,amex,NETFLIX.COM 866-579-7172 CA,Netflix,Subscriptions,15.49,True,False,True
+amex_card.csv,2026-07-05,amex,SHAKE SHACK 1172 NEW YORK NY,Shake Shack,Dining,29.87,True,False,False
+capone_card.csv,2026-07-05,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-07-06,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,6.7,True,False,False
+capone_card.csv,2026-07-06,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-07-06,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-07-07,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,5.43,True,False,False
+amex_card.csv,2026-07-07,amex,WESTSIDE MARKET NYC 2840 NEW YORK NY,Westside Market,Groceries,44.26,True,False,False
+amex_card.csv,2026-07-08,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,5.9,True,False,False
+capone_card.csv,2026-07-08,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-07-09,checking,CON ED OF NY     INTELL CK  PPD ID: 9000325350,Con Edison,Utilities,51.36,True,False,False
+amex_card.csv,2026-07-10,amex,SHAKE SHACK 1172 NEW YORK NY,Shake Shack,Dining,22.71,True,False,False
+amex_card.csv,2026-07-10,amex,STARBUCKS STORE 11843 NEW YORK NY,Starbucks,Coffee,7.34,True,False,False
+capone_card.csv,2026-07-10,capone,DOORDASH*THAI MARKET WWW.DOORDASH. CA,DoorDash,Food Delivery,35.14,True,False,False
+amex_card.csv,2026-07-11,amex,WHOLEFDS UWS 10187 NEW YORK NY,Whole Foods,Groceries,43.34,True,False,False
+capone_card.csv,2026-07-11,capone,AMZN Mktp US*TG713QDTC Amzn.com/bill WA,Amazon,Shopping,112.92,True,False,False
+capone_card.csv,2026-07-11,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-07-12,amex,Spotify USA 877-778-1161 NY,Spotify,Subscriptions,11.99,True,False,True
+capone_card.csv,2026-07-12,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-07-12,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-07-13,amex,SQ *BLUE BOTTLE COFFE New York NY,Blue Bottle Coffee,Coffee,6.64,True,False,False
+capone_card.csv,2026-07-13,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-07-13,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-07-14,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,6.01,True,False,False
+amex_card.csv,2026-07-14,amex,WHOLEFDS UWS 10187 NEW YORK NY,Whole Foods,Groceries,32.55,True,False,False
+capone_card.csv,2026-07-14,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-07-14,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-07-14,checking,VERIZON WIRELESS PAYMENTS  PPD ID: 4223344794,Verizon,Utilities,45.0,True,False,False
+amex_card.csv,2026-07-15,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,4.65,True,False,False
+amex_card.csv,2026-07-16,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,7.01,True,False,False
+capone_card.csv,2026-07-16,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-07-16,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-07-17,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-07-17,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-07-17,checking,COLUMBIA UNIV    PAYROLL    PPD ID: 1135562401,Columbia University,Income,1450.0,False,True,False
+chase_checking.csv,2026-07-17,checking,PLANET FITNESS CLUB FEES 844-880-7180 NH,Planet Fitness,Health & Fitness,15.0,True,False,True
+amex_card.csv,2026-07-18,amex,SQ *JUNZI KITCHEN New York NY,Junzi Kitchen,Dining,22.96,True,False,False
+amex_card.csv,2026-07-18,amex,WHOLEFDS UWS 10187 NEW YORK NY,Whole Foods,Groceries,61.38,True,False,False
+capone_card.csv,2026-07-18,capone,OPENAI *CHATGPT SUBSCR OPENAI.COM CA,OpenAI,Subscriptions,20.0,True,False,True
+amex_card.csv,2026-07-19,amex,FOREIGN TRANSACTION FEE,Foreign transaction fee,Fees,3.12,True,False,False
+capone_card.csv,2026-07-19,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-07-19,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-07-20,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,6.29,True,False,False
+capone_card.csv,2026-07-20,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-07-20,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-07-20,capone,UBER   *EATS HELP.UBER.COM CA,Uber Eats,Food Delivery,30.25,True,False,False
+amex_card.csv,2026-07-21,amex,KEY FOOD SUPERMARKET #1123 NEW YORK NY,Key Food,Groceries,46.68,True,False,False
+amex_card.csv,2026-07-21,amex,SQ *BLUE BOTTLE COFFE New York NY,Blue Bottle Coffee,Coffee,7.29,True,False,False
+capone_card.csv,2026-07-21,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-07-21,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-07-22,amex,HULU 877-8244858 CA,Hulu,Subscriptions,9.99,True,False,True
+amex_card.csv,2026-07-22,amex,SWEETGREEN COLUMBIA NEW YORK NY,Sweetgreen,Dining,18.34,True,False,False
+capone_card.csv,2026-07-22,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-07-22,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-07-23,amex,SQ *JUNZI KITCHEN New York NY,Junzi Kitchen,Dining,38.25,True,False,False
+amex_card.csv,2026-07-23,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,7.22,True,False,False
+capone_card.csv,2026-07-23,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-07-23,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-07-24,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,5.94,True,False,False
+capone_card.csv,2026-07-24,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-07-25,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-07-25,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-07-25,checking,AMERICAN EXPRESS ACH PMT   A4430 WEB ID: 2005032111,Amex card payment,Transfer,649.65,False,False,False
+amex_card.csv,2026-07-26,amex,ONLINE PAYMENT - THANK YOU,Card payment,Transfer,649.65,False,False,False
+amex_card.csv,2026-07-27,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,5.83,True,False,False
+amex_card.csv,2026-07-27,amex,TST* XI AN FAMOUS FOODS NEW YORK NY,Xi'an Famous Foods,Dining,24.07,True,False,False
+capone_card.csv,2026-07-27,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-07-27,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-07-27,capone,UBER   *EATS HELP.UBER.COM CA,Uber Eats,Food Delivery,31.78,True,False,False
+chase_checking.csv,2026-07-27,checking,CAPITAL ONE      MOBILE PMT PPD ID: 9279744991,Capone card payment,Transfer,410.28,False,False,False
+amex_card.csv,2026-07-28,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,5.39,True,False,False
+amex_card.csv,2026-07-28,amex,TRADER JOE S #540 QPS NEW YORK NY,Trader Joe's,Groceries,68.17,True,False,False
+capone_card.csv,2026-07-28,capone,CAPITAL ONE MOBILE PYMT,Card payment,Transfer,410.28,False,False,False
+capone_card.csv,2026-07-28,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-07-29,amex,STARBUCKS STORE 11843 NEW YORK NY,Starbucks,Coffee,6.44,True,False,False
+capone_card.csv,2026-07-29,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-07-29,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-07-30,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,4.89,True,False,False
+capone_card.csv,2026-07-30,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-07-30,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-07-31,amex,SQ *JUNZI KITCHEN New York NY,Junzi Kitchen,Dining,26.7,True,False,False
+amex_card.csv,2026-07-31,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,7.16,True,False,False
+chase_checking.csv,2026-07-31,checking,COLUMBIA UNIV    PAYROLL    PPD ID: 1135562401,Columbia University,Income,1450.0,False,True,False
+amex_card.csv,2026-08-01,amex,WESTSIDE MARKET NYC 2840 NEW YORK NY,Westside Market,Groceries,87.15,True,False,False
+capone_card.csv,2026-08-01,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-08-01,checking,Zelle payment to J. Rivera JPM998702986,Rent (Zelle),Rent,1650.0,True,False,False
+capone_card.csv,2026-08-02,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-08-02,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-08-03,amex,STARBUCKS STORE 11843 NEW YORK NY,Starbucks,Coffee,4.63,True,False,False
+capone_card.csv,2026-08-03,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-08-04,amex,SQ *BLUE BOTTLE COFFE New York NY,Blue Bottle Coffee,Coffee,6.81,True,False,False
+capone_card.csv,2026-08-04,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-08-04,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-08-05,amex,NETFLIX.COM 866-579-7172 CA,Netflix,Subscriptions,15.49,True,False,True
+amex_card.csv,2026-08-05,amex,SQ *JUNZI KITCHEN New York NY,Junzi Kitchen,Dining,44.9,True,False,False
+capone_card.csv,2026-08-05,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-08-05,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-08-06,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-08-07,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,7.34,True,False,False
+capone_card.csv,2026-08-07,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-08-07,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-08-08,amex,KORONET PIZZA NEW YORK NY,Koronet Pizza,Dining,36.09,True,False,False
+amex_card.csv,2026-08-08,amex,UNIQLO USA LLC NEW YORK NY,Uniqlo,Shopping,44.4,True,False,False
+capone_card.csv,2026-08-08,capone,GRUBHUB*CHIPOTLEMEXICAN GRUBHUB.COM IL,Grubhub,Food Delivery,25.42,True,False,False
+capone_card.csv,2026-08-08,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-08-09,checking,CON ED OF NY     INTELL CK  PPD ID: 9000325350,Con Edison,Utilities,64.32,True,False,False
+amex_card.csv,2026-08-10,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,6.89,True,False,False
+capone_card.csv,2026-08-10,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-08-11,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,3.86,True,False,False
+amex_card.csv,2026-08-11,amex,WESTSIDE MARKET NYC 2840 NEW YORK NY,Westside Market,Groceries,42.35,True,False,False
+amex_card.csv,2026-08-12,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,6.61,True,False,False
+amex_card.csv,2026-08-12,amex,Spotify USA 877-778-1161 NY,Spotify,Subscriptions,11.99,True,False,True
+capone_card.csv,2026-08-12,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-08-13,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,4.35,True,False,False
+capone_card.csv,2026-08-13,capone,DOORDASH*THAI MARKET WWW.DOORDASH. CA,DoorDash,Food Delivery,32.21,True,False,False
+capone_card.csv,2026-08-13,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-08-13,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-08-14,amex,STARBUCKS STORE 11843 NEW YORK NY,Starbucks,Coffee,3.85,True,False,False
+capone_card.csv,2026-08-14,capone,JETBLUE     2792143576021 SALT LAKE CTY UT,JetBlue,Travel,312.4,True,False,False
+chase_checking.csv,2026-08-14,checking,COLUMBIA UNIV    PAYROLL    PPD ID: 1135562401,Columbia University,Income,1450.0,False,True,False
+chase_checking.csv,2026-08-14,checking,VERIZON WIRELESS PAYMENTS  PPD ID: 4223344794,Verizon,Utilities,45.0,True,False,False
+amex_card.csv,2026-08-15,amex,KEY FOOD SUPERMARKET #1123 NEW YORK NY,Key Food,Groceries,72.86,True,False,False
+capone_card.csv,2026-08-15,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-08-17,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-08-17,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-08-17,checking,PLANET FITNESS CLUB FEES 844-880-7180 NH,Planet Fitness,Health & Fitness,15.0,True,False,True
+amex_card.csv,2026-08-18,amex,SQ *BLUE BOTTLE COFFE New York NY,Blue Bottle Coffee,Coffee,4.78,True,False,False
+amex_card.csv,2026-08-18,amex,WESTSIDE MARKET NYC 2840 NEW YORK NY,Westside Market,Groceries,93.52,True,False,False
+capone_card.csv,2026-08-18,capone,OPENAI *CHATGPT SUBSCR OPENAI.COM CA,OpenAI,Subscriptions,20.0,True,False,True
+amex_card.csv,2026-08-19,amex,KORONET PIZZA NEW YORK NY,Koronet Pizza,Dining,12.86,True,False,False
+amex_card.csv,2026-08-20,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,5.83,True,False,False
+capone_card.csv,2026-08-20,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-08-21,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,5.59,True,False,False
+capone_card.csv,2026-08-21,capone,AIRBNB * HMQ8XK2ZTB 415-800-5959 CA,Airbnb,Travel,486.15,True,False,False
+amex_card.csv,2026-08-22,amex,HULU 877-8244858 CA,Hulu,Subscriptions,9.99,True,False,True
+amex_card.csv,2026-08-22,amex,TRADER JOE S #540 QPS NEW YORK NY,Trader Joe's,Groceries,91.47,True,False,False
+capone_card.csv,2026-08-22,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-08-22,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-08-24,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,4.64,True,False,False
+capone_card.csv,2026-08-24,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-08-24,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-08-25,amex,SHAKE SHACK 1172 NEW YORK NY,Shake Shack,Dining,18.04,True,False,False
+amex_card.csv,2026-08-25,amex,STARBUCKS STORE 11843 NEW YORK NY,Starbucks,Coffee,5.09,True,False,False
+capone_card.csv,2026-08-25,capone,GRUBHUB*CHIPOTLEMEXICAN GRUBHUB.COM IL,Grubhub,Food Delivery,32.92,True,False,False
+capone_card.csv,2026-08-25,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-08-25,checking,AMERICAN EXPRESS ACH PMT   A4149 WEB ID: 2005032111,Amex card payment,Transfer,406.19,False,False,False
+amex_card.csv,2026-08-26,amex,ONLINE PAYMENT - THANK YOU,Card payment,Transfer,406.19,False,False,False
+amex_card.csv,2026-08-26,amex,TST* XI AN FAMOUS FOODS NEW YORK NY,Xi'an Famous Foods,Dining,21.88,True,False,False
+amex_card.csv,2026-08-27,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,6.66,True,False,False
+chase_checking.csv,2026-08-27,checking,CAPITAL ONE      MOBILE PMT PPD ID: 9279744991,Capone card payment,Transfer,608.94,False,False,False
+amex_card.csv,2026-08-28,amex,KORONET PIZZA NEW YORK NY,Koronet Pizza,Dining,13.24,True,False,False
+amex_card.csv,2026-08-28,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,4.82,True,False,False
+capone_card.csv,2026-08-28,capone,CAPITAL ONE MOBILE PYMT,Card payment,Transfer,608.94,False,False,False
+capone_card.csv,2026-08-28,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-08-28,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-08-28,checking,COLUMBIA UNIV    PAYROLL    PPD ID: 1135562401,Columbia University,Income,1450.0,False,True,False
+amex_card.csv,2026-08-29,amex,WESTSIDE MARKET NYC 2840 NEW YORK NY,Westside Market,Groceries,54.04,True,False,False
+amex_card.csv,2026-08-30,amex,KORONET PIZZA NEW YORK NY,Koronet Pizza,Dining,26.18,True,False,False
+amex_card.csv,2026-08-30,amex,UNIQLO USA LLC NEW YORK NY,Uniqlo,Shopping,81.31,True,False,False
+capone_card.csv,2026-08-30,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-08-30,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-08-31,amex,SQ *BLUE BOTTLE COFFE New York NY,Blue Bottle Coffee,Coffee,6.73,True,False,False
+amex_card.csv,2026-09-01,amex,SQ *BLUE BOTTLE COFFE New York NY,Blue Bottle Coffee,Coffee,6.75,True,False,False
+amex_card.csv,2026-09-01,amex,TRADER JOE S #540 QPS NEW YORK NY,Trader Joe's,Groceries,60.53,True,False,False
+capone_card.csv,2026-09-01,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-09-01,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-09-01,checking,Zelle payment to J. Rivera JPM992502661,Rent (Zelle),Rent,1650.0,True,False,False
+amex_card.csv,2026-09-02,amex,STARBUCKS STORE 11843 NEW YORK NY,Starbucks,Coffee,3.98,True,False,False
+capone_card.csv,2026-09-02,capone,DOORDASH*THAI MARKET WWW.DOORDASH. CA,DoorDash,Food Delivery,27.28,True,False,False
+capone_card.csv,2026-09-02,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-09-02,checking,COLUMBIA UNIV BOOKSTORE NEW YORK NY,Columbia Bookstore,Education,142.87,True,False,False
+amex_card.csv,2026-09-03,amex,SQ *BLUE BOTTLE COFFE New York NY,Blue Bottle Coffee,Coffee,4.27,True,False,False
+capone_card.csv,2026-09-03,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-09-03,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-09-04,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,5.67,True,False,False
+amex_card.csv,2026-09-04,amex,TST* XI AN FAMOUS FOODS NEW YORK NY,Xi'an Famous Foods,Dining,26.52,True,False,False
+capone_card.csv,2026-09-04,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-09-04,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-09-05,amex,NETFLIX.COM 866-579-7172 CA,Netflix,Subscriptions,15.49,True,False,True
+amex_card.csv,2026-09-05,amex,SWEETGREEN COLUMBIA NEW YORK NY,Sweetgreen,Dining,15.02,True,False,False
+amex_card.csv,2026-09-05,amex,TRADER JOE S #540 QPS NEW YORK NY,Trader Joe's,Groceries,79.53,True,False,False
+amex_card.csv,2026-09-06,amex,KORONET PIZZA NEW YORK NY,Koronet Pizza,Dining,43.28,True,False,False
+amex_card.csv,2026-09-07,amex,TARGET        00027524 NEW YORK NY,Target,Shopping,111.29,True,False,False
+amex_card.csv,2026-09-07,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,4.85,True,False,False
+capone_card.csv,2026-09-07,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-09-07,capone,UBER   *TRIP HELP.UBER.COM CA,Uber,Transportation,30.11,True,False,False
+amex_card.csv,2026-09-08,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,4.9,True,False,False
+capone_card.csv,2026-09-08,capone,CVS/PHARMACY #02818 NEW YORK NY,CVS,Shopping,45.2,True,False,False
+capone_card.csv,2026-09-08,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-09-08,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-09-09,amex,SQ *BLUE BOTTLE COFFE New York NY,Blue Bottle Coffee,Coffee,5.63,True,False,False
+amex_card.csv,2026-09-09,amex,SQ *JUNZI KITCHEN New York NY,Junzi Kitchen,Dining,34.53,True,False,False
+capone_card.csv,2026-09-09,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-09-09,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-09-09,checking,CON ED OF NY     INTELL CK  PPD ID: 9000325350,Con Edison,Utilities,64.2,True,False,False
+amex_card.csv,2026-09-10,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,4.76,True,False,False
+capone_card.csv,2026-09-10,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-09-10,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-09-11,amex,SQ *BLUE BOTTLE COFFE New York NY,Blue Bottle Coffee,Coffee,4.92,True,False,False
+amex_card.csv,2026-09-11,amex,TST* XI AN FAMOUS FOODS NEW YORK NY,Xi'an Famous Foods,Dining,32.59,True,False,False
+chase_checking.csv,2026-09-11,checking,COLUMBIA UNIV    PAYROLL    PPD ID: 1135562401,Columbia University,Income,1450.0,False,True,False
+amex_card.csv,2026-09-12,amex,Spotify USA 877-778-1161 NY,Spotify,Subscriptions,12.99,True,False,True
+amex_card.csv,2026-09-12,amex,TST* XI AN FAMOUS FOODS NEW YORK NY,Xi'an Famous Foods,Dining,30.05,True,False,False
+amex_card.csv,2026-09-12,amex,WESTSIDE MARKET NYC 2840 NEW YORK NY,Westside Market,Groceries,42.23,True,False,False
+capone_card.csv,2026-09-13,capone,DOORDASH*THAI MARKET WWW.DOORDASH. CA,DoorDash,Food Delivery,35.85,True,False,False
+amex_card.csv,2026-09-14,amex,STARBUCKS STORE 11843 NEW YORK NY,Starbucks,Coffee,6.22,True,False,False
+capone_card.csv,2026-09-14,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-09-14,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-09-14,checking,VERIZON WIRELESS PAYMENTS  PPD ID: 4223344794,Verizon,Utilities,45.0,True,False,False
+amex_card.csv,2026-09-15,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,5.28,True,False,False
+amex_card.csv,2026-09-15,amex,WESTSIDE MARKET NYC 2840 NEW YORK NY,Westside Market,Groceries,58.11,True,False,False
+amex_card.csv,2026-09-16,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,7.27,True,False,False
+amex_card.csv,2026-09-16,amex,SQ *JUNZI KITCHEN New York NY,Junzi Kitchen,Dining,39.5,True,False,False
+amex_card.csv,2026-09-17,amex,TST* XI AN FAMOUS FOODS NEW YORK NY,Xi'an Famous Foods,Dining,36.62,True,False,False
+amex_card.csv,2026-09-17,amex,UNIQLO USA LLC NEW YORK NY,Uniqlo,Shopping,98.92,True,False,False
+capone_card.csv,2026-09-17,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-09-17,checking,PLANET FITNESS CLUB FEES 844-880-7180 NH,Planet Fitness,Health & Fitness,15.0,True,False,True
+amex_card.csv,2026-09-18,amex,STARBUCKS STORE 11843 NEW YORK NY,Starbucks,Coffee,5.06,True,False,False
+capone_card.csv,2026-09-18,capone,OPENAI *CHATGPT SUBSCR OPENAI.COM CA,OpenAI,Subscriptions,20.0,True,False,True
+amex_card.csv,2026-09-19,amex,KORONET PIZZA NEW YORK NY,Koronet Pizza,Dining,39.55,True,False,False
+amex_card.csv,2026-09-19,amex,WHOLEFDS UWS 10187 NEW YORK NY,Whole Foods,Groceries,75.7,True,False,False
+capone_card.csv,2026-09-19,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-09-19,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-09-20,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-09-20,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-09-21,amex,SQ *BLUE BOTTLE COFFE New York NY,Blue Bottle Coffee,Coffee,6.53,True,False,False
+capone_card.csv,2026-09-21,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-09-21,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-09-21,capone,UBER   *TRIP HELP.UBER.COM CA,Uber,Transportation,16.69,True,False,False
+amex_card.csv,2026-09-22,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,7.47,True,False,False
+amex_card.csv,2026-09-22,amex,WESTSIDE MARKET NYC 2840 NEW YORK NY,Westside Market,Groceries,88.02,True,False,False
+capone_card.csv,2026-09-22,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-09-22,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-09-23,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,7.43,True,False,False
+capone_card.csv,2026-09-23,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-09-23,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-09-24,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,4.33,True,False,False
+capone_card.csv,2026-09-24,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-09-24,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-09-25,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-09-25,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-09-25,checking,AMERICAN EXPRESS ACH PMT   A5370 WEB ID: 2005032111,Amex card payment,Transfer,553.61,False,False,False
+chase_checking.csv,2026-09-25,checking,COLUMBIA UNIV    PAYROLL    PPD ID: 1135562401,Columbia University,Income,1450.0,False,True,False
+amex_card.csv,2026-09-26,amex,ONLINE PAYMENT - THANK YOU,Card payment,Transfer,553.61,False,False,False
+amex_card.csv,2026-09-26,amex,TRADER JOE S #540 QPS NEW YORK NY,Trader Joe's,Groceries,40.28,True,False,False
+capone_card.csv,2026-09-26,capone,DOORDASH*THAI MARKET WWW.DOORDASH. CA,DoorDash,Food Delivery,30.01,True,False,False
+capone_card.csv,2026-09-26,capone,TARGET        00027524 NEW YORK NY,Target,Shopping,19.72,True,False,False
+amex_card.csv,2026-09-27,amex,KORONET PIZZA NEW YORK NY,Koronet Pizza,Dining,26.28,True,False,False
+capone_card.csv,2026-09-27,capone,GRUBHUB*CHIPOTLEMEXICAN GRUBHUB.COM IL,Grubhub,Food Delivery,22.94,True,False,False
+capone_card.csv,2026-09-27,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-09-27,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-09-27,checking,CAPITAL ONE      MOBILE PMT PPD ID: 9279744991,Capone card payment,Transfer,458.07,False,False,False
+capone_card.csv,2026-09-28,capone,CAPITAL ONE MOBILE PYMT,Card payment,Transfer,458.07,False,False,False
+capone_card.csv,2026-09-28,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-09-29,amex,WESTSIDE MARKET NYC 2840 NEW YORK NY,Westside Market,Groceries,86.4,True,False,False
+capone_card.csv,2026-09-29,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-09-29,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-09-30,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,4.35,True,False,False
+capone_card.csv,2026-09-30,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-09-30,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-10-01,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-10-01,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-10-01,checking,Zelle payment to J. Rivera JPM997359830,Rent (Zelle),Rent,1650.0,True,False,False
+amex_card.csv,2026-10-02,amex,SQ *BLUE BOTTLE COFFE New York NY,Blue Bottle Coffee,Coffee,4.72,True,False,False
+amex_card.csv,2026-10-02,amex,TST* XI AN FAMOUS FOODS NEW YORK NY,Xi'an Famous Foods,Dining,13.45,True,False,False
+capone_card.csv,2026-10-02,capone,AMZN Mktp US*SS89FXH0S Amzn.com/bill WA,Amazon,Shopping,76.49,True,False,False
+capone_card.csv,2026-10-02,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-10-03,capone,ADOBE  *CREATIVE CLD 800-833-6687 CA,Adobe,Subscriptions,22.99,True,False,True
+amex_card.csv,2026-10-05,amex,NETFLIX.COM 866-579-7172 CA,Netflix,Subscriptions,15.49,True,False,True
+amex_card.csv,2026-10-05,amex,SQ *BLUE BOTTLE COFFE New York NY,Blue Bottle Coffee,Coffee,4.62,True,False,False
+capone_card.csv,2026-10-05,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-10-06,amex,SWEETGREEN COLUMBIA NEW YORK NY,Sweetgreen,Dining,32.75,True,False,False
+amex_card.csv,2026-10-06,amex,WESTSIDE MARKET NYC 2840 NEW YORK NY,Westside Market,Groceries,48.99,True,False,False
+amex_card.csv,2026-10-07,amex,AMZN Mktp US RETURN Amzn.com/bill WA,Amazon,Shopping,34.99,False,False,False
+amex_card.csv,2026-10-07,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,6.6,True,False,False
+capone_card.csv,2026-10-07,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-10-07,capone,UBER   *EATS HELP.UBER.COM CA,Uber Eats,Food Delivery,36.94,True,False,False
+capone_card.csv,2026-10-07,capone,UBER   *TRIP HELP.UBER.COM CA,Uber,Transportation,31.18,True,False,False
+amex_card.csv,2026-10-08,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,4.44,True,False,False
+capone_card.csv,2026-10-08,capone,UBER   *EATS HELP.UBER.COM CA,Uber Eats,Food Delivery,22.01,True,False,False
+capone_card.csv,2026-10-09,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-10-09,checking,COLUMBIA UNIV    PAYROLL    PPD ID: 1135562401,Columbia University,Income,1450.0,False,True,False
+chase_checking.csv,2026-10-09,checking,CON ED OF NY     INTELL CK  PPD ID: 9000325350,Con Edison,Utilities,77.2,True,False,False
+amex_card.csv,2026-10-10,amex,SHAKE SHACK 1172 NEW YORK NY,Shake Shack,Dining,15.67,True,False,False
+amex_card.csv,2026-10-10,amex,TRADER JOE S #540 QPS NEW YORK NY,Trader Joe's,Groceries,70.97,True,False,False
+capone_card.csv,2026-10-10,capone,AMZN Mktp US*R0W4KEP59 Amzn.com/bill WA,Amazon,Shopping,70.81,True,False,False
+capone_card.csv,2026-10-11,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-10-12,amex,Spotify USA 877-778-1161 NY,Spotify,Subscriptions,12.99,True,False,True
+amex_card.csv,2026-10-13,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,6.64,True,False,False
+amex_card.csv,2026-10-13,amex,KORONET PIZZA NEW YORK NY,Koronet Pizza,Dining,32.19,True,False,False
+amex_card.csv,2026-10-13,amex,TRADER JOE S #540 QPS NEW YORK NY,Trader Joe's,Groceries,25.03,True,False,False
+capone_card.csv,2026-10-13,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-10-13,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-10-14,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,7.08,True,False,False
+capone_card.csv,2026-10-14,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-10-14,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-10-14,checking,VERIZON WIRELESS PAYMENTS  PPD ID: 4223344794,Verizon,Utilities,45.0,True,False,False
+amex_card.csv,2026-10-15,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,6.49,True,False,False
+capone_card.csv,2026-10-15,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-10-15,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-10-16,amex,KORONET PIZZA NEW YORK NY,Koronet Pizza,Dining,29.71,True,False,False
+amex_card.csv,2026-10-16,amex,STARBUCKS STORE 11843 NEW YORK NY,Starbucks,Coffee,6.23,True,False,False
+capone_card.csv,2026-10-16,capone,GRUBHUB*CHIPOTLEMEXICAN GRUBHUB.COM IL,Grubhub,Food Delivery,19.3,True,False,False
+capone_card.csv,2026-10-16,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-10-17,amex,KEY FOOD SUPERMARKET #1123 NEW YORK NY,Key Food,Groceries,59.57,True,False,False
+amex_card.csv,2026-10-17,amex,TST* XI AN FAMOUS FOODS NEW YORK NY,Xi'an Famous Foods,Dining,31.29,True,False,False
+capone_card.csv,2026-10-17,capone,GRUBHUB*CHIPOTLEMEXICAN GRUBHUB.COM IL,Grubhub,Food Delivery,39.12,True,False,False
+capone_card.csv,2026-10-17,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-10-17,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-10-17,checking,PLANET FITNESS CLUB FEES 844-880-7180 NH,Planet Fitness,Health & Fitness,15.0,True,False,True
+capone_card.csv,2026-10-18,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-10-18,capone,OPENAI *CHATGPT SUBSCR OPENAI.COM CA,OpenAI,Subscriptions,20.0,True,False,True
+amex_card.csv,2026-10-19,amex,TST* XI AN FAMOUS FOODS NEW YORK NY,Xi'an Famous Foods,Dining,38.18,True,False,False
+capone_card.csv,2026-10-19,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-10-19,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-10-20,amex,TRADER JOE S #540 QPS NEW YORK NY,Trader Joe's,Groceries,79.43,True,False,False
+capone_card.csv,2026-10-20,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-10-21,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-10-21,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-10-21,capone,UBER   *TRIP HELP.UBER.COM CA,Uber,Transportation,17.7,True,False,False
+amex_card.csv,2026-10-22,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,4.58,True,False,False
+capone_card.csv,2026-10-22,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-10-23,checking,COLUMBIA UNIV    PAYROLL    PPD ID: 1135562401,Columbia University,Income,1450.0,False,True,False
+amex_card.csv,2026-10-24,amex,TRADER JOE S #540 QPS NEW YORK NY,Trader Joe's,Groceries,25.34,True,False,False
+amex_card.csv,2026-10-25,amex,SQ *JUNZI KITCHEN New York NY,Junzi Kitchen,Dining,20.4,True,False,False
+capone_card.csv,2026-10-25,capone,GRUBHUB*CHIPOTLEMEXICAN GRUBHUB.COM IL,Grubhub,Food Delivery,39.87,True,False,False
+capone_card.csv,2026-10-25,capone,UBER   *TRIP HELP.UBER.COM CA,Uber,Transportation,18.82,True,False,False
+chase_checking.csv,2026-10-25,checking,AMERICAN EXPRESS ACH PMT   A2591 WEB ID: 2005032111,Amex card payment,Transfer,515.18,False,False,False
+amex_card.csv,2026-10-26,amex,ONLINE PAYMENT - THANK YOU,Card payment,Transfer,515.18,False,False,False
+amex_card.csv,2026-10-26,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,7.13,True,False,False
+capone_card.csv,2026-10-26,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-10-26,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-10-27,amex,WHOLEFDS UWS 10187 NEW YORK NY,Whole Foods,Groceries,47.19,True,False,False
+capone_card.csv,2026-10-27,capone,UBER   *EATS HELP.UBER.COM CA,Uber Eats,Food Delivery,34.99,True,False,False
+chase_checking.csv,2026-10-27,checking,CAPITAL ONE      MOBILE PMT PPD ID: 9279744991,Capone card payment,Transfer,646.64,False,False,False
+amex_card.csv,2026-10-28,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,6.56,True,False,False
+amex_card.csv,2026-10-28,amex,SHAKE SHACK 1172 NEW YORK NY,Shake Shack,Dining,35.84,True,False,False
+capone_card.csv,2026-10-28,capone,CAPITAL ONE MOBILE PYMT,Card payment,Transfer,646.64,False,False,False
+capone_card.csv,2026-10-28,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-10-28,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-10-29,amex,SQ *BLUE BOTTLE COFFE New York NY,Blue Bottle Coffee,Coffee,4.29,True,False,False
+amex_card.csv,2026-10-30,amex,SHAKE SHACK 1172 NEW YORK NY,Shake Shack,Dining,23.64,True,False,False
+capone_card.csv,2026-10-30,capone,CVS/PHARMACY #02818 NEW YORK NY,CVS,Shopping,86.68,True,False,False
+capone_card.csv,2026-10-30,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-10-30,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-10-31,amex,WESTSIDE MARKET NYC 2840 NEW YORK NY,Westside Market,Groceries,35.51,True,False,False
+capone_card.csv,2026-10-31,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-10-31,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-11-01,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-11-01,checking,Zelle payment to J. Rivera JPM997482199,Rent (Zelle),Rent,1650.0,True,False,False
+amex_card.csv,2026-11-02,amex,STARBUCKS STORE 11843 NEW YORK NY,Starbucks,Coffee,4.53,True,False,False
+capone_card.csv,2026-11-02,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-11-02,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-11-03,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,4.49,True,False,False
+capone_card.csv,2026-11-03,capone,ADOBE  *CREATIVE CLD 800-833-6687 CA,Adobe,Subscriptions,22.99,True,False,True
+capone_card.csv,2026-11-03,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-11-04,amex,STARBUCKS STORE 11843 NEW YORK NY,Starbucks,Coffee,4.0,True,False,False
+amex_card.csv,2026-11-04,amex,UNIQLO USA LLC NEW YORK NY,Uniqlo,Shopping,16.12,True,False,False
+capone_card.csv,2026-11-04,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-11-04,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-11-05,amex,NETFLIX.COM 866-579-7172 CA,Netflix,Subscriptions,15.49,True,False,True
+amex_card.csv,2026-11-05,amex,STARBUCKS STORE 11843 NEW YORK NY,Starbucks,Coffee,6.93,True,False,False
+capone_card.csv,2026-11-05,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-11-05,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-11-06,amex,SQ *BLUE BOTTLE COFFE New York NY,Blue Bottle Coffee,Coffee,4.37,True,False,False
+capone_card.csv,2026-11-06,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-11-06,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-11-06,checking,COLUMBIA UNIV    PAYROLL    PPD ID: 1135562401,Columbia University,Income,1450.0,False,True,False
+amex_card.csv,2026-11-07,amex,KEY FOOD SUPERMARKET #1123 NEW YORK NY,Key Food,Groceries,54.15,True,False,False
+amex_card.csv,2026-11-08,amex,SWEETGREEN COLUMBIA NEW YORK NY,Sweetgreen,Dining,47.28,True,False,False
+amex_card.csv,2026-11-09,amex,SQ *BLUE BOTTLE COFFE New York NY,Blue Bottle Coffee,Coffee,4.66,True,False,False
+chase_checking.csv,2026-11-09,checking,CON ED OF NY     INTELL CK  PPD ID: 9000325350,Con Edison,Utilities,71.49,True,False,False
+amex_card.csv,2026-11-10,amex,KORONET PIZZA NEW YORK NY,Koronet Pizza,Dining,35.18,True,False,False
+capone_card.csv,2026-11-10,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-11-10,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-11-11,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,6.13,True,False,False
+capone_card.csv,2026-11-11,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-11-12,amex,STARBUCKS STORE 11843 NEW YORK NY,Starbucks,Coffee,3.84,True,False,False
+amex_card.csv,2026-11-12,amex,SWEETGREEN COLUMBIA NEW YORK NY,Sweetgreen,Dining,29.66,True,False,False
+amex_card.csv,2026-11-12,amex,Spotify USA 877-778-1161 NY,Spotify,Subscriptions,12.99,True,False,True
+capone_card.csv,2026-11-12,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-11-12,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-11-13,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,5.68,True,False,False
+capone_card.csv,2026-11-13,capone,DOORDASH*THAI MARKET WWW.DOORDASH. CA,DoorDash,Food Delivery,31.59,True,False,False
+capone_card.csv,2026-11-13,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-11-13,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-11-14,amex,CVS/PHARMACY #02818 NEW YORK NY,CVS,Shopping,75.51,True,False,False
+capone_card.csv,2026-11-14,capone,GRUBHUB*CHIPOTLEMEXICAN GRUBHUB.COM IL,Grubhub,Food Delivery,31.08,True,False,False
+chase_checking.csv,2026-11-14,checking,VERIZON WIRELESS PAYMENTS  PPD ID: 4223344794,Verizon,Utilities,45.0,True,False,False
+capone_card.csv,2026-11-15,capone,GRUBHUB*CHIPOTLEMEXICAN GRUBHUB.COM IL,Grubhub,Food Delivery,38.37,True,False,False
+capone_card.csv,2026-11-15,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-11-16,amex,TST* JOE COFFEE - BROADWAY NEW YORK NY,Joe Coffee,Coffee,5.68,True,False,False
+capone_card.csv,2026-11-16,capone,GRUBHUB*CHIPOTLEMEXICAN GRUBHUB.COM IL,Grubhub,Food Delivery,37.55,True,False,False
+capone_card.csv,2026-11-16,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-11-16,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-11-17,amex,KEY FOOD SUPERMARKET #1123 NEW YORK NY,Key Food,Groceries,74.85,True,False,False
+amex_card.csv,2026-11-17,amex,STARBUCKS STORE 11843 NEW YORK NY,Starbucks,Coffee,6.38,True,False,False
+capone_card.csv,2026-11-17,capone,AMZN Mktp US*3FF0JEA4A Amzn.com/bill WA,Amazon,Shopping,29.72,True,False,False
+capone_card.csv,2026-11-17,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-11-17,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-11-17,capone,UBER   *EATS HELP.UBER.COM CA,Uber Eats,Food Delivery,38.07,True,False,False
+chase_checking.csv,2026-11-17,checking,PLANET FITNESS CLUB FEES 844-880-7180 NH,Planet Fitness,Health & Fitness,15.0,True,False,True
+capone_card.csv,2026-11-18,capone,OPENAI *CHATGPT SUBSCR OPENAI.COM CA,OpenAI,Subscriptions,20.0,True,False,True
+capone_card.csv,2026-11-18,capone,UBER   *EATS HELP.UBER.COM CA,Uber Eats,Food Delivery,25.76,True,False,False
+amex_card.csv,2026-11-19,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,7.08,True,False,False
+capone_card.csv,2026-11-19,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-11-19,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-11-20,amex,SQ *BLUE BOTTLE COFFE New York NY,Blue Bottle Coffee,Coffee,4.82,True,False,False
+capone_card.csv,2026-11-20,capone,CVS/PHARMACY #02818 NEW YORK NY,CVS,Shopping,88.11,True,False,False
+capone_card.csv,2026-11-20,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-11-20,checking,COLUMBIA UNIV    PAYROLL    PPD ID: 1135562401,Columbia University,Income,1450.0,False,True,False
+amex_card.csv,2026-11-21,amex,TRADER JOE S #540 QPS NEW YORK NY,Trader Joe's,Groceries,66.45,True,False,False
+amex_card.csv,2026-11-23,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,7.11,True,False,False
+capone_card.csv,2026-11-23,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-11-24,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,3.85,True,False,False
+amex_card.csv,2026-11-24,amex,TRADER JOE S #540 QPS NEW YORK NY,Trader Joe's,Groceries,41.12,True,False,False
+amex_card.csv,2026-11-24,amex,TST* XI AN FAMOUS FOODS NEW YORK NY,Xi'an Famous Foods,Dining,45.05,True,False,False
+capone_card.csv,2026-11-24,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-11-25,amex,HUNGARIAN PASTRY SHOP NEW YORK NY,Hungarian Pastry Shop,Coffee,5.97,True,False,False
+amex_card.csv,2026-11-25,amex,TST* XI AN FAMOUS FOODS NEW YORK NY,Xi'an Famous Foods,Dining,28.38,True,False,False
+capone_card.csv,2026-11-25,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-11-25,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+chase_checking.csv,2026-11-25,checking,AMERICAN EXPRESS ACH PMT   A1951 WEB ID: 2005032111,Amex card payment,Transfer,400.88,False,False,False
+amex_card.csv,2026-11-26,amex,ONLINE PAYMENT - THANK YOU,Card payment,Transfer,400.88,False,False,False
+capone_card.csv,2026-11-26,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+capone_card.csv,2026-11-26,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False
+amex_card.csv,2026-11-27,amex,STARBUCKS STORE 11843 NEW YORK NY,Starbucks,Coffee,5.07,True,False,False
+amex_card.csv,2026-11-27,amex,SWEETGREEN COLUMBIA NEW YORK NY,Sweetgreen,Dining,41.11,True,False,False
+capone_card.csv,2026-11-27,capone,DOORDASH*THAI MARKET WWW.DOORDASH. CA,DoorDash,Food Delivery,24.23,True,False,False
+chase_checking.csv,2026-11-27,checking,CAPITAL ONE      MOBILE PMT PPD ID: 9279744991,Capone card payment,Transfer,385.38,False,False,False
+amex_card.csv,2026-11-28,amex,WESTSIDE MARKET NYC 2840 NEW YORK NY,Westside Market,Groceries,86.46,True,False,False
+capone_card.csv,2026-11-28,capone,CAPITAL ONE MOBILE PYMT,Card payment,Transfer,385.38,False,False,False
+capone_card.csv,2026-11-28,capone,MTA*NYCT PAYGO NEW YORK NY,MTA OMNY,Transportation,2.9,True,False,False

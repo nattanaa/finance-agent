@@ -6,3 +6,5 @@ __pycache__/
 *.db
 # Never commit real bank statements
 data/private/
+.pytest_cache/
+.DS_Store

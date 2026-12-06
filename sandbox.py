@@ -76,7 +76,10 @@ sys.path[:] = payload["sys_path"]
 import resource
 mem = payload["memory_mb"] * 1024 * 1024
 resource.setrlimit(resource.RLIMIT_CPU, (payload["cpu_s"], payload["cpu_s"]))
-resource.setrlimit(resource.RLIMIT_AS, (mem, mem))
+try:
+    resource.setrlimit(resource.RLIMIT_AS, (mem, mem))
+except (ValueError, OSError):
+    pass  # macOS does not support an address-space limit; Linux (Cloud Run) does
 resource.setrlimit(resource.RLIMIT_FSIZE, (0, 0))   # cannot write files
 
 import math, statistics, datetime

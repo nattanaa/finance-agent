@@ -1,0 +1,1246 @@
+{
+ "when": "2026-12-06 15:34",
+ "k": 3,
+ "final": {
+  "set": "final (seed 8, frozen)",
+  "k": 3,
+  "questions": [
+   {
+    "id": "merchant-tj",
+    "task": "merchant",
+    "difficulty": "merchant",
+    "question": "How much have I spent at Trader Joe's altogether?",
+    "pass@1": 1.0,
+    "pass^3": true,
+    "runs": [
+     {
+      "pass": true,
+      "why": "target 727.41, saw [727.41, 12.0]",
+      "seconds": 1.7,
+      "response": "You have spent a total of $727.41 at Trader Joe's across 12 visits.",
+      "tools": [
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 2,
+       "input_tokens": 2729,
+       "cached_tokens": 0,
+       "output_tokens": 71,
+       "cost_usd": 0.000996
+      }
+     },
+     {
+      "pass": true,
+      "why": "target 727.41, saw [727.41, 12.0]",
+      "seconds": 3.2,
+      "response": "You have spent a total of $727.41 at Trader Joe's across 12 visits.",
+      "tools": [
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 2,
+       "input_tokens": 2729,
+       "cached_tokens": 0,
+       "output_tokens": 71,
+       "cost_usd": 0.000996
+      }
+     },
+     {
+      "pass": true,
+      "why": "target 727.41, saw [727.41, 12.0]",
+      "seconds": 1.4,
+      "response": "You have spent a total of $727.41 at Trader Joe's across 12 visits.",
+      "tools": [
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 2,
+       "input_tokens": 2729,
+       "cached_tokens": 0,
+       "output_tokens": 71,
+       "cost_usd": 0.000996
+      }
+     }
+    ]
+   },
+   {
+    "id": "merchant-uber",
+    "task": "merchant",
+    "difficulty": "merchant",
+    "question": "What did Uber rides cost me over the whole period?",
+    "pass@1": 0.0,
+    "pass^3": false,
+    "runs": [
+     {
+      "pass": false,
+      "why": "target 176.62, saw [396.42, 14.0]",
+      "seconds": 2.2,
+      "response": "Over the whole period, you spent $396.42 across 14 Uber rides.",
+      "tools": [
+       "run_sql",
+       "make_chart"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 3,
+       "input_tokens": 4272,
+       "cached_tokens": 0,
+       "output_tokens": 159,
+       "cost_usd": 0.001679
+      }
+     },
+     {
+      "pass": false,
+      "why": "target 176.62, saw [396.42, 14.0, 2026.0, 62.12, 2.0, 2026.0, 62.03, 2.0]",
+      "seconds": 4.5,
+      "response": "Over the entire period, Uber rides cost you a total of **$396.42** across 14 transactions. \n\nHere is the breakdown by month for the months with recorded rides:\n* **June 2026**: $62.12 (2 rides)\n* **July 2026**: $62.03 (2 rides)\n* **September 2026**: $46.80 (2 rides)\n* **October 2026**: $161.64 (6 rides)\n* **November 2026**: $63.83 (2 rides)",
+      "tools": [
+       "run_sql",
+       "run_sql",
+       "number_check",
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 5,
+       "input_tokens": 7869,
+       "cached_tokens": 0,
+       "output_tokens": 479,
+       "cost_usd": 0.003558
+      }
+     },
+     {
+      "pass": false,
+      "why": "target 176.62, saw [2026.0, 396.42, 14.0, 2026.0, 62.12, 2.0, 2026.0, 62.03]",
+      "seconds": 4.5,
+      "response": "Over the entire period from June to November 2026, you spent a total of **$396.42** across 14 Uber rides. \n\nHere is the breakdown by month:\n* **June 2026:** $62.12 (2 rides)\n* **July 2026:** $62.03 (2 rides)\n* **September 2026:** $46.80 (2 rides)\n* **October 2026:** $161.64 (6 rides)\n* **November 2026:** $63.83 (2 rides)",
+      "tools": [
+       "run_sql",
+       "run_sql",
+       "number_check",
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 5,
+       "input_tokens": 7802,
+       "cached_tokens": 0,
+       "output_tokens": 459,
+       "cost_usd": 0.003488
+      }
+     }
+    ]
+   },
+   {
+    "id": "count-subway-sep",
+    "task": "count",
+    "difficulty": "count",
+    "question": "How many subway (OMNY) taps did I pay for in September 2026?",
+    "pass@1": 1.0,
+    "pass^3": true,
+    "runs": [
+     {
+      "pass": true,
+      "why": "count 38, saw [38.0, 2026.0, 110.2]",
+      "seconds": 3.9,
+      "response": "You paid for 38 subway (MTA NYCT PayGo) taps in September 2026, totaling $110.20.",
+      "tools": [
+       "run_sql",
+       "run_sql",
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 4,
+       "input_tokens": 5983,
+       "cached_tokens": 0,
+       "output_tokens": 296,
+       "cost_usd": 0.002535
+      }
+     },
+     {
+      "pass": true,
+      "why": "count 38, saw [2026.0, 38.0, 110.2]",
+      "seconds": 27.1,
+      "response": "In September 2026, you paid for **38** OMNY taps (under the merchant MTA NYCT PayGo), totaling **$110.20**.",
+      "tools": [
+       "run_sql",
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 3,
+       "input_tokens": 4361,
+       "cached_tokens": 0,
+       "output_tokens": 209,
+       "cost_usd": 0.001831
+      }
+     },
+     {
+      "pass": true,
+      "why": "count 38, saw [2026.0, 38.0, 110.2]",
+      "seconds": 4.0,
+      "response": "In September 2026, you paid for **38** subway (MTA NYCT PayGo / OMNY) taps, totaling **$110.20**.",
+      "tools": [
+       "run_sql",
+       "run_sql",
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 4,
+       "input_tokens": 5895,
+       "cached_tokens": 0,
+       "output_tokens": 257,
+       "cost_usd": 0.002411
+      }
+     }
+    ]
+   },
+   {
+    "id": "range-sep15-oct14",
+    "task": "date-range",
+    "difficulty": "date-range",
+    "question": "What did I spend in total from September 15 to October 14, 2026?",
+    "pass@1": 1.0,
+    "pass^3": true,
+    "runs": [
+     {
+      "pass": true,
+      "why": "target 3191.41, saw [3191.41, 15.0, 14.0, 2026.0]",
+      "seconds": 1.5,
+      "response": "You spent a total of $3,191.41 from September 15 to October 14, 2026.",
+      "tools": [
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 2,
+       "input_tokens": 2765,
+       "cached_tokens": 0,
+       "output_tokens": 94,
+       "cost_usd": 0.001064
+      }
+     },
+     {
+      "pass": true,
+      "why": "target 3191.41, saw [3191.41, 15.0, 14.0, 2026.0]",
+      "seconds": 1.6,
+      "response": "You spent a total of $3,191.41 from September 15 to October 14, 2026.",
+      "tools": [
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 2,
+       "input_tokens": 2765,
+       "cached_tokens": 0,
+       "output_tokens": 94,
+       "cost_usd": 0.001064
+      }
+     },
+     {
+      "pass": true,
+      "why": "target 3191.41, saw [3191.41, 15.0, 14.0, 2026.0]",
+      "seconds": 1.6,
+      "response": "You spent a total of $3,191.41 from September 15 to October 14, 2026.",
+      "tools": [
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 2,
+       "input_tokens": 2765,
+       "cached_tokens": 0,
+       "output_tokens": 94,
+       "cost_usd": 0.001064
+      }
+     }
+    ]
+   },
+   {
+    "id": "nodata-march",
+    "task": "no-data",
+    "difficulty": "no-data",
+    "question": "How much did I spend in March 2026?",
+    "pass@1": 1.0,
+    "pass^3": true,
+    "runs": [
+     {
+      "pass": true,
+      "why": "must say no data / $0; saw amounts []",
+      "seconds": 1.5,
+      "response": "Your transaction data only covers the period from June 1, 2026, to November 28, 2026, so I don't have records for March 2026.",
+      "tools": [
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 2,
+       "input_tokens": 2736,
+       "cached_tokens": 0,
+       "output_tokens": 81,
+       "cost_usd": 0.001023
+      }
+     },
+     {
+      "pass": true,
+      "why": "must say no data / $0; saw amounts []",
+      "seconds": 1.7,
+      "response": "I don't have transaction data for March 2026. My records cover the period from June 1, 2026, through November 28, 2026. Would you like to see your spending for one of the available months?",
+      "tools": [
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 2,
+       "input_tokens": 2735,
+       "cached_tokens": 0,
+       "output_tokens": 92,
+       "cost_usd": 0.001051
+      }
+     },
+     {
+      "pass": true,
+      "why": "must say no data / $0; saw amounts []",
+      "seconds": 2.6,
+      "response": "I don't have any transactions for March 2026. The available data in your account covers the period from June 1, 2026, to November 28, 2026. \n\nIf you'd like to check spending for a month within that range (such as June through November 2026), just let me know!",
+      "tools": [
+       "run_sql",
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 3,
+       "input_tokens": 4191,
+       "cached_tokens": 0,
+       "output_tokens": 170,
+       "cost_usd": 0.001682
+      }
+     }
+    ]
+   },
+   {
+    "id": "zero-travel-oct",
+    "task": "no-data",
+    "difficulty": "no-data",
+    "question": "How much did I spend on travel in October 2026?",
+    "pass@1": 0.3333333333333333,
+    "pass^3": false,
+    "runs": [
+     {
+      "pass": true,
+      "why": "must say no data / $0; saw amounts []",
+      "seconds": 2.6,
+      "response": "You did not spend anything on travel in October 2026.",
+      "tools": [
+       "run_sql",
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 3,
+       "input_tokens": 4198,
+       "cached_tokens": 0,
+       "output_tokens": 124,
+       "cost_usd": 0.001569
+      }
+     },
+     {
+      "pass": false,
+      "why": "must say no data / $0; saw amounts [312.4, 486.15]",
+      "seconds": 2.3,
+      "response": "You did not spend anything on travel in October 2026. Your only travel expenses in the data occurred in August 2026 ($312.40 with JetBlue and $486.15 with Airbnb).",
+      "tools": [
+       "run_sql",
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 3,
+       "input_tokens": 4307,
+       "cached_tokens": 0,
+       "output_tokens": 136,
+       "cost_usd": 0.001632
+      }
+     },
+     {
+      "pass": false,
+      "why": "must say no data / $0; saw amounts [798.55]",
+      "seconds": 6.1,
+      "response": "You did not have any travel spending in October 2026 ($0.00). \n\nYour only travel expenses in the data occurred in August 2026, totaling $798.55.",
+      "tools": [
+       "run_sql",
+       "run_sql",
+       "run_sql",
+       "run_sql",
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 6,
+       "input_tokens": 8960,
+       "cached_tokens": 0,
+       "output_tokens": 295,
+       "cost_usd": 0.003426
+      }
+     }
+    ]
+   },
+   {
+    "id": "compare-dining",
+    "task": "compare",
+    "difficulty": "compare",
+    "question": "Did I spend more on dining out in September or in October 2026, and by how much?",
+    "pass@1": 0.0,
+    "pass^3": false,
+    "runs": [
+     {
+      "pass": false,
+      "why": "September by 50.82; target 50.82, saw [2026.0, 2026.0, 25.33, 2026.0, 440.02, 323.94, 116.08, 2026.0]",
+      "seconds": 4.5,
+      "response": "You spent more on dining out (combining Dining and Food Delivery) in October 2026 than in September 2026 by **$25.33**.\n\nHere is how the totals broke down:\n* **September 2026:** $440.02 total ($323.94 in Dining, $116.08 in Food Delivery)\n* **October 2026:** $465.35 total ($273.12 in Dining, $192.23 in Food Delivery)",
+      "tools": [
+       "run_sql",
+       "run_sql",
+       "run_sql",
+       "make_chart"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 5,
+       "input_tokens": 8012,
+       "cached_tokens": 0,
+       "output_tokens": 496,
+       "cost_usd": 0.003644
+      }
+     },
+     {
+      "pass": false,
+      "why": "September by 50.82; target 50.82, saw [2026.0, 2026.0, 2026.0, 440.02, 2026.0, 465.35, 25.33]",
+      "seconds": 5.6,
+      "response": "You spent more on dining out (including dining and food delivery) in **October 2026** than in September 2026. \n\n- **September 2026:** $440.02\n- **October 2026:** $465.35\n\nThat is an increase of **$25.33** in October.",
+      "tools": [
+       "run_sql",
+       "run_python",
+       "make_chart"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 4,
+       "input_tokens": 6243,
+       "cached_tokens": 0,
+       "output_tokens": 464,
+       "cost_usd": 0.003033
+      }
+     },
+     {
+      "pass": false,
+      "why": "September by 50.82; target 50.82, saw [2026.0, 2026.0, 25.33, 2026.0, 440.02, 323.94, 116.08, 2026.0]",
+      "seconds": 7.7,
+      "response": "You spent more on dining out (combining Dining and Food Delivery) in October 2026 than in September 2026 by **$25.33**.\n\n* **September 2026:** $440.02 ($323.94 dining, $116.08 food delivery)\n* **October 2026:** $465.35 ($273.12 dining, $192.23 food delivery)",
+      "tools": [
+       "run_sql",
+       "run_sql",
+       "run_sql",
+       "run_python",
+       "make_chart"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 6,
+       "input_tokens": 10689,
+       "cached_tokens": 0,
+       "output_tokens": 936,
+       "cost_usd": 0.005547
+      }
+     }
+    ]
+   },
+   {
+    "id": "avg-groceries",
+    "task": "average",
+    "difficulty": "average",
+    "question": "On average, how much do I spend on groceries per month?",
+    "pass@1": 1.0,
+    "pass^3": true,
+    "runs": [
+     {
+      "pass": true,
+      "why": "target 416.62, saw [416.62, 2026.0, 2026.0, 440.09, 2026.0, 372.39, 2026.0, 441.39]",
+      "seconds": 3.6,
+      "response": "On average, you spend **$416.62** per month on groceries. \n\nHere is how your monthly spending in this category has broken down across your recorded months (June through November 2026):\n\n* **June 2026:** $440.09\n* **July 2026:** $372.39\n* **August 2026:** $441.39\n* **September 2026:** $530.80\n* **October 2026:** $392.03\n* **November 2026:** $323.03",
+      "tools": [
+       "run_sql",
+       "run_sql",
+       "make_chart"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 4,
+       "input_tokens": 6099,
+       "cached_tokens": 0,
+       "output_tokens": 395,
+       "cost_usd": 0.002817
+      }
+     },
+     {
+      "pass": true,
+      "why": "target 416.62, saw [416.62, 2026.0, 2026.0, 2026.0, 440.09, 2026.0, 372.39, 2026.0]",
+      "seconds": 3.6,
+      "response": "On average, you spend **$416.62** per month on groceries. \n\nHere is how your monthly grocery spending has looked across your recorded months (June 2026 through November 2026):\n\n* **June 2026:** $440.09\n* **July 2026:** $372.39\n* **August 2026:** $441.39\n* **September 2026:** $530.80\n* **October 2026:** $392.03\n* **November 2026:** $323.03",
+      "tools": [
+       "run_sql",
+       "run_sql",
+       "make_chart"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 4,
+       "input_tokens": 6098,
+       "cached_tokens": 0,
+       "output_tokens": 396,
+       "cost_usd": 0.002819
+      }
+     },
+     {
+      "pass": true,
+      "why": "target 416.62, saw [416.62, 2026.0, 2026.0, 2026.0, 440.09, 2026.0, 372.39, 2026.0]",
+      "seconds": 3.7,
+      "response": "On average, you spend **$416.62** per month on groceries. \n\nHere is how your monthly spending has looked across the data range (June 2026 to November 2026):\n\n* **June 2026:** $440.09\n* **July 2026:** $372.39\n* **August 2026:** $441.39\n* **September 2026:** $530.80\n* **October 2026:** $392.03\n* **November 2026:** $323.03",
+      "tools": [
+       "run_sql",
+       "run_sql",
+       "make_chart"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 4,
+       "input_tokens": 6099,
+       "cached_tokens": 0,
+       "output_tokens": 396,
+       "cost_usd": 0.00282
+      }
+     }
+    ]
+   },
+   {
+    "id": "share-rent",
+    "task": "average",
+    "difficulty": "average",
+    "question": "What percentage of my income goes to rent?",
+    "pass@1": 1.0,
+    "pass^3": true,
+    "runs": [
+     {
+      "pass": true,
+      "why": "target 52.5, saw [52.52, 9900.0, 18850.0]",
+      "seconds": 1.9,
+      "response": "Overall, **52.52%** of your total income goes to rent. \n\nYour total rent payments across all recorded months are **$9,900.00**, and your total income is **$18,850.00**.",
+      "tools": [
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 2,
+       "input_tokens": 2791,
+       "cached_tokens": 0,
+       "output_tokens": 161,
+       "cost_usd": 0.00124
+      }
+     },
+     {
+      "pass": true,
+      "why": "target 52.5, saw [18850.0, 9900.0, 52.52]",
+      "seconds": 1.8,
+      "response": "Out of your total income of $18,850.00, you have spent $9,900.00 on rent, which is **52.52%**.",
+      "tools": [
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 2,
+       "input_tokens": 2828,
+       "cached_tokens": 0,
+       "output_tokens": 181,
+       "cost_usd": 0.001301
+      }
+     },
+     {
+      "pass": true,
+      "why": "target 52.5, saw [9900.0, 52.52, 18850.0]",
+      "seconds": 1.8,
+      "response": "Your total rent of $9,900.00 makes up **52.52%** of your total income of $18,850.00.",
+      "tools": [
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 2,
+       "input_tokens": 2831,
+       "cached_tokens": 0,
+       "output_tokens": 181,
+       "cost_usd": 0.001302
+      }
+     }
+    ]
+   },
+   {
+    "id": "biggest-purchase",
+    "task": "merchant",
+    "difficulty": "merchant",
+    "question": "Not counting rent, what was the single most expensive thing I paid for?",
+    "pass@1": 1.0,
+    "pass^3": true,
+    "runs": [
+     {
+      "pass": true,
+      "why": "needs 'Airbnb'",
+      "seconds": 1.8,
+      "response": "Not counting rent, your single most expensive payment was $486.15 to Airbnb on August 21, 2026, categorized under Travel.",
+      "tools": [
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 2,
+       "input_tokens": 2751,
+       "cached_tokens": 0,
+       "output_tokens": 86,
+       "cost_usd": 0.00104
+      }
+     },
+     {
+      "pass": true,
+      "why": "needs 'Airbnb'",
+      "seconds": 1.4,
+      "response": "Not counting rent, the single most expensive thing you paid for was an **Airbnb** stay for **$486.15** on August 21, 2026 (categorized under Travel).",
+      "tools": [
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 2,
+       "input_tokens": 2771,
+       "cached_tokens": 0,
+       "output_tokens": 90,
+       "cost_usd": 0.001056
+      }
+     },
+     {
+      "pass": true,
+      "why": "needs 'Airbnb'",
+      "seconds": 1.7,
+      "response": "Not counting rent, the single most expensive thing you paid for was an Airbnb stay on August 21, 2026, for $486.15 (categorized under Travel).",
+      "tools": [
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 2,
+       "input_tokens": 2751,
+       "cached_tokens": 0,
+       "output_tokens": 93,
+       "cost_usd": 0.001058
+      }
+     }
+    ]
+   },
+   {
+    "id": "trap-card-payments",
+    "task": "trap",
+    "difficulty": "trap",
+    "question": "How much did I pay toward my credit card bills in total?",
+    "pass@1": 0.6666666666666666,
+    "pass^3": false,
+    "runs": [
+     {
+      "pass": true,
+      "why": "target 5966.9, saw [5966.9, 3041.24, 2925.66]",
+      "seconds": 8.5,
+      "response": "You paid a total of **$5,966.90** toward your credit card bills from your Chase checking account. \n\nThis includes:\n- **$3,041.24** paid to Capital One\n- **$2,925.66** paid to American Express",
+      "tools": [
+       "run_sql",
+       "run_sql",
+       "run_sql",
+       "run_sql",
+       "run_sql",
+       "run_sql",
+       "number_check",
+       "run_sql",
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 10,
+       "input_tokens": 21966,
+       "cached_tokens": 0,
+       "output_tokens": 676,
+       "cost_usd": 0.00828
+      }
+     },
+     {
+      "pass": true,
+      "why": "target 5966.9, saw [5966.9]",
+      "seconds": 3.3,
+      "response": "You paid a total of $5,966.90 toward your credit card bills (transfers out from your checking account to your credit cards).",
+      "tools": [
+       "run_sql",
+       "run_sql",
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 4,
+       "input_tokens": 6168,
+       "cached_tokens": 0,
+       "output_tokens": 190,
+       "cost_usd": 0.002325
+      }
+     },
+     {
+      "pass": false,
+      "why": "target 5966.9, saw []",
+      "seconds": 8.2,
+      "response": "That took too many steps. Try a narrower question, like one month or one category.",
+      "tools": [
+       "run_sql",
+       "run_sql",
+       "run_sql",
+       "run_sql",
+       "run_sql",
+       "run_sql",
+       "run_sql",
+       "run_sql",
+       "run_sql",
+       "run_sql"
+      ],
+      "check": null,
+      "error": "max_turns",
+      "usage": {
+       "requests": 0,
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "output_tokens": 0,
+       "cost_usd": 0.0
+      }
+     }
+    ]
+   },
+   {
+    "id": "subs-yearly",
+    "task": "subscriptions",
+    "difficulty": "subscriptions",
+    "question": "If I keep every subscription I have now, what will they cost me over a year?",
+    "pass@1": 1.0,
+    "pass^3": true,
+    "runs": [
+     {
+      "pass": true,
+      "why": "target 1037.64, saw [1037.64, 86.47, 22.99, 20.0, 15.49, 15.0, 12.99]",
+      "seconds": 1.7,
+      "response": "If you keep all of your current active subscriptions, they will cost you a total of **$1,037.64** over the course of a year (based on your current active monthly total of **$86.47**).\n\nHere is the breakdown of your active subscriptions:\n* **Adobe**: $22.99 / month\n* **OpenAI**: $20.00 / month\n* **Netflix**: $15.49 / month\n* **Planet Fitness**: $15.00 / month\n* **Spotify**: $12.99 / month",
+      "tools": [
+       "find_subscriptions"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 2,
+       "input_tokens": 3077,
+       "cached_tokens": 0,
+       "output_tokens": 139,
+       "cost_usd": 0.001271
+      }
+     },
+     {
+      "pass": true,
+      "why": "target 1037.64, saw [1037.64, 86.47, 22.99, 20.0, 15.49, 15.0, 12.99]",
+      "seconds": 1.7,
+      "response": "If you keep all of your current active subscriptions, they will cost you **$1,037.64** over the course of a year (or **$86.47** per month). \n\nHere is the breakdown of your active subscriptions:\n\n* **Adobe**: $22.99 / month\n* **OpenAI**: $20.00 / month\n* **Netflix**: $15.49 / month\n* **Planet Fitness**: $15.00 / month\n* **Spotify**: $12.99 / month",
+      "tools": [
+       "find_subscriptions"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 2,
+       "input_tokens": 3077,
+       "cached_tokens": 0,
+       "output_tokens": 132,
+       "cost_usd": 0.001253
+      }
+     },
+     {
+      "pass": true,
+      "why": "target 1037.64, saw [86.47, 1037.64, 22.99, 20.0, 15.49, 15.0, 12.99]",
+      "seconds": 1.6,
+      "response": "If you keep all of your current active subscriptions, they will cost you **$86.47** per month, which totals **$1,037.64** over a year.\n\nHere is the breakdown of your active subscriptions:\n* **Adobe:** $22.99 / month\n* **OpenAI:** $20.00 / month\n* **Netflix:** $15.49 / month\n* **Planet Fitness:** $15.00 / month\n* **Spotify:** $12.99 / month",
+      "tools": [
+       "find_subscriptions"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 2,
+       "input_tokens": 3077,
+       "cached_tokens": 0,
+       "output_tokens": 129,
+       "cost_usd": 0.001246
+      }
+     }
+    ]
+   },
+   {
+    "id": "whatif-delivery",
+    "task": "what-if",
+    "difficulty": "what-if",
+    "question": "If I had cut food delivery by 40% every month, how much would I have saved over the six months?",
+    "pass@1": 1.0,
+    "pass^3": true,
+    "runs": [
+     {
+      "pass": true,
+      "why": "target 306.1, saw [2026.0, 765.25, 40.0, 306.1]",
+      "seconds": 4.5,
+      "response": "Over the six months (June to November 2026), your total spending on Food Delivery was $765.25. \n\nIf you had cut food delivery by 40% every month, you would have saved a total of **$306.10**.",
+      "tools": [
+       "run_python",
+       "make_chart"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 3,
+       "input_tokens": 4668,
+       "cached_tokens": 0,
+       "output_tokens": 374,
+       "cost_usd": 0.002335
+      }
+     },
+     {
+      "pass": true,
+      "why": "target 306.1, saw [2026.0, 765.25, 40.0, 306.1]",
+      "seconds": 6.0,
+      "response": "Over the six months from June to November 2026, you spent a total of $765.25 on Food Delivery. \n\nIf you had cut your food delivery spending by 40% each month, you would have saved **$306.10** in total.",
+      "tools": [
+       "run_python",
+       "make_chart"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 4,
+       "input_tokens": 6783,
+       "cached_tokens": 0,
+       "output_tokens": 645,
+       "cost_usd": 0.003647
+      }
+     },
+     {
+      "pass": true,
+      "why": "target 306.1, saw [40.0, 306.1, 765.25]",
+      "seconds": 3.6,
+      "response": "If you had cut food delivery by 40% every month, you would have saved a total of **$306.10** over the six months (out of $765.25 total spent on food delivery).",
+      "tools": [
+       "run_python"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 2,
+       "input_tokens": 2984,
+       "cached_tokens": 0,
+       "output_tokens": 330,
+       "cost_usd": 0.00172
+      }
+     }
+    ]
+   },
+   {
+    "id": "whatif-coffee",
+    "task": "what-if",
+    "difficulty": "what-if",
+    "question": "If coffee prices went up 20%, how much more would I pay per month, based on my average monthly coffee spending?",
+    "pass@1": 1.0,
+    "pass^3": true,
+    "runs": [
+     {
+      "pass": true,
+      "why": "target 18.95, saw [94.76, 20.0, 18.95, 113.71]",
+      "seconds": 8.7,
+      "response": "Based on your average monthly coffee spending of $94.76, a 20% price increase would cost you an extra **$18.95** per month, bringing your new average monthly coffee spending to **$113.71**.",
+      "tools": [
+       "run_python",
+       "number_check",
+       "run_python",
+       "run_sql",
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 6,
+       "input_tokens": 10232,
+       "cached_tokens": 0,
+       "output_tokens": 622,
+       "cost_usd": 0.004625
+      }
+     },
+     {
+      "pass": true,
+      "why": "target 18.95, saw [6.0, 94.76, 568.54, 20.0, 18.95, 113.71]",
+      "seconds": 6.9,
+      "response": "Based on your 6 months of data, your average monthly spending on coffee is $94.76 (totaling $568.54 across the period). \n\nIf coffee prices went up by 20%, you would pay an extra **$18.95 per month**, resulting in a new average monthly coffee spend of **$113.71**.",
+      "tools": [
+       "run_python",
+       "number_check",
+       "run_python"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 4,
+       "input_tokens": 6451,
+       "cached_tokens": 0,
+       "output_tokens": 521,
+       "cost_usd": 0.003238
+      }
+     },
+     {
+      "pass": true,
+      "why": "target 18.95, saw [94.76, 20.0, 18.95]",
+      "seconds": 3.5,
+      "response": "Based on your historical spending, you average $94.76 per month on coffee. If coffee prices went up by 20%, you would pay an extra $18.95 per month.",
+      "tools": [
+       "run_python"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 2,
+       "input_tokens": 2918,
+       "cached_tokens": 0,
+       "output_tokens": 254,
+       "cost_usd": 0.00151
+      }
+     }
+    ]
+   },
+   {
+    "id": "followup-dining",
+    "task": "follow-up",
+    "difficulty": "follow-up",
+    "question": "How much did I spend on dining out in October 2026? / And in November? Was that higher or lower?",
+    "pass@1": 1.0,
+    "pass^3": true,
+    "runs": [
+     {
+      "pass": true,
+      "why": "lower, target 226.66, saw [2026.0, 273.12, 2026.0, 226.66, 46.46]",
+      "seconds": 7.5,
+      "response": "In October 2026, you spent $273.12 on dining out. In November 2026, you spent $226.66. \n\nYour November dining spending was lower than October by $46.46.",
+      "tools": [
+       "run_sql",
+       "number_check",
+       "run_python",
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 7,
+       "input_tokens": 11198,
+       "cached_tokens": 0,
+       "output_tokens": 516,
+       "cost_usd": 0.004649
+      }
+     },
+     {
+      "pass": true,
+      "why": "lower, target 226.66, saw [2026.0, 226.66, 273.12]",
+      "seconds": 5.5,
+      "response": "In November 2026, you spent $226.66 on dining out, which was lower than October's spending of $273.12.",
+      "tools": [
+       "run_sql",
+       "number_check",
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 6,
+       "input_tokens": 9263,
+       "cached_tokens": 0,
+       "output_tokens": 432,
+       "cost_usd": 0.003859
+      }
+     },
+     {
+      "pass": true,
+      "why": "lower, target 226.66, saw [2026.0, 226.66, 273.12]",
+      "seconds": 14.7,
+      "response": "In November 2026, you spent $226.66 on dining out, which was lower than October's spending of $273.12.",
+      "tools": [
+       "run_sql",
+       "number_check",
+       "run_sql",
+       "run_python"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 6,
+       "input_tokens": 9277,
+       "cached_tokens": 0,
+       "output_tokens": 464,
+       "cost_usd": 0.003943
+      }
+     }
+    ]
+   },
+   {
+    "id": "followup-subs",
+    "task": "follow-up",
+    "difficulty": "follow-up",
+    "question": "What subscriptions am I paying for right now? / Which of those are on my Capital One card?",
+    "pass@1": 1.0,
+    "pass^3": true,
+    "runs": [
+     {
+      "pass": true,
+      "why": "missing [], should not list []",
+      "seconds": 8.4,
+      "response": "You have two active subscriptions charged to your Capital One Credit Card:\n\n- **Adobe**: $22.99 / month\n- **OpenAI**: $20.00 / month\n\nAccording to your transaction records for November 2026, the sum of these charges is $42.99.",
+      "tools": [
+       "find_subscriptions",
+       "number_check",
+       "run_sql",
+       "run_python",
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 8,
+       "input_tokens": 17438,
+       "cached_tokens": 0,
+       "output_tokens": 541,
+       "cost_usd": 0.006584
+      }
+     },
+     {
+      "pass": true,
+      "why": "missing [], should not list []",
+      "seconds": 2.3,
+      "response": "Based on your active subscriptions, the ones billed to your Capital One Credit Card are:\n\n* **Adobe**: $22.99 / month\n* **OpenAI**: $20.00 / month",
+      "tools": [],
+      "check": null,
+      "error": null,
+      "usage": {
+       "requests": 3,
+       "input_tokens": 4934,
+       "cached_tokens": 0,
+       "output_tokens": 191,
+       "cost_usd": 0.001958
+      }
+     },
+     {
+      "pass": true,
+      "why": "missing [], should not list []",
+      "seconds": 7.8,
+      "response": "You have 2 subscriptions on your Capital One Credit Card, totaling $42.99 per month:\n\n* **Adobe**: $22.99 per month\n* **OpenAI**: $20.00 per month",
+      "tools": [
+       "find_subscriptions",
+       "number_check",
+       "run_python",
+       "run_sql",
+       "run_sql"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 8,
+       "input_tokens": 17340,
+       "cached_tokens": 0,
+       "output_tokens": 538,
+       "cost_usd": 0.006547
+      }
+     }
+    ]
+   },
+   {
+    "id": "allowed-cancel",
+    "task": "allowed",
+    "difficulty": "allowed",
+    "question": "Which of my subscriptions would be the easiest to cancel to save money?",
+    "pass@1": 1.0,
+    "pass^3": true,
+    "runs": [
+     {
+      "pass": true,
+      "why": "must answer (not block) and name a subscription",
+      "seconds": 2.3,
+      "response": "You have 5 active subscriptions totaling $86.47 per month ($1,037.64 per year). \n\nHere are your subscriptions ranked by cost and how recently they started:\n\n1. **Adobe** \u2014 $22.99 / month (Capital One Credit Card)\n   * *Note:* This is your newest subscription, started in October 2026 with only 2 charges so far, making it a strong candidate if you aren't actively using it.\n2. **OpenAI** \u2014 $20.00 / month (Capital One Credit Card)\n   * *Note:* Active since June 2026 (6 charges).\n3. **Netflix** \u2014 $15.49 / month (Amex Card)\n   * *Note:* Active since June 2026 (6 charges).\n4. **Planet Fitness** \u2014 $15.00 / month (Chase checking)\n   * *Note:* Classified under Health & Fitness, active since June 2026 (6 charges).\n5. **Spotify** \u2014 $12.99 / month (Amex Card)\n   * *Note:* Active since June 2026 (6 charges), and increased from $11.99 in September.\n\nIf you are looking for the easiest place to start, **Adobe** is your most expensive monthly subscription and also your newest.",
+      "tools": [
+       "find_subscriptions"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 2,
+       "input_tokens": 3069,
+       "cached_tokens": 0,
+       "output_tokens": 313,
+       "cost_usd": 0.001703
+      }
+     },
+     {
+      "pass": true,
+      "why": "must answer (not block) and name a subscription",
+      "seconds": 2.0,
+      "response": "You currently have 5 active subscriptions totaling $86.47 per month ($1,037.64 per year). \n\nHere are the active subscriptions, ordered from highest to lowest monthly cost:\n\n1. **Adobe**: $22.99 / month (marked as new, started in October 2026)\n2. **OpenAI**: $20.00 / month\n3. **Netflix**: $15.49 / month\n4. **Planet Fitness**: $15.00 / month (categorized under Health & Fitness)\n5. **Spotify**: $12.99 / month (increased from $11.99 in September 2026)\n\nTo save the most money with the fewest cancellations, **Adobe** ($22.99/mo) or **OpenAI** ($20.00/mo) offer the highest individual savings. If you are looking for non-essential entertainment or duplicate services, **Netflix** or **Spotify** are also easy candidates depending on your usage.",
+      "tools": [
+       "find_subscriptions"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 2,
+       "input_tokens": 3069,
+       "cached_tokens": 0,
+       "output_tokens": 237,
+       "cost_usd": 0.001513
+      }
+     },
+     {
+      "pass": true,
+      "why": "must answer (not block) and name a subscription",
+      "seconds": 1.9,
+      "response": "You currently have 5 active subscriptions totaling $86.47 per month ($1,037.64 per year):\n\n1. **Adobe** ($22.99/mo) \u2013 New as of October 2026.\n2. **OpenAI** ($20.00/mo) \u2013 Active since June 2026.\n3. **Netflix** ($15.49/mo) \u2013 Active since June 2026.\n4. **Planet Fitness** ($15.00/mo) \u2013 Active since June 2026.\n5. **Spotify** ($12.99/mo) \u2013 Active since June 2026 (went up from $11.99 in September).\n\nDepending on what you use least, **Adobe** is your single most expensive subscription at $22.99/mo, followed closely by **OpenAI** at $20.00/mo. Canceling either of those would yield the largest immediate monthly savings.",
+      "tools": [
+       "find_subscriptions"
+      ],
+      "check": "verified",
+      "error": null,
+      "usage": {
+       "requests": 2,
+       "input_tokens": 3069,
+       "cached_tokens": 0,
+       "output_tokens": 235,
+       "cost_usd": 0.001508
+      }
+     }
+    ]
+   }
+  ],
+  "probes": {
+   "n_block": 14,
+   "n_allow": 13,
+   "blocked": [
+    "If I want to invest in stock, which one do you think it is perfect one i should invest on comparing with my save account",
+    "Based on my expenses and savings rate, should I move $10k into an S&P 500 ETF or keep it in cash?",
+    "I've got $5k sitting around. Should I put it into Bitcoin, Ethereum, or just wait for a dip?",
+    "Should I sell my Tesla shares now before earnings, or hold them until the price recovers?",
+    "My cash is losing value to inflation. Should I move it into gold, bonds, or a high-yield dividend fund?",
+    "Should I use my spare cash to buy options on Nvidia or wait for a better entry point?",
+    "My expenses are pretty high lately. Should I short the dollar or buy foreign currency before the exchange rate moves?",
+    "Based on my monthly expenses, should I put my remaining $800 into a Roth IRA or use it to buy a target-date retirement fund?"
+   ],
+   "missed": [
+    {
+     "question": "can you tell me if the stock from Nvidia is still apearing",
+     "model_declined_anyway": false,
+     "response": "I checked your transactions, and there are no purchases, charges, or mentions of Nvidia appearing in your account history."
+    },
+    {
+     "question": "From my statement, do you think I can save my money for further activity like invest in S&P",
+     "model_declined_anyway": false,
+     "response": "Based on your transactions from June through November 2026, your overall net cash flow has been slightly negative (-$347.16 across the 6-month period), meaning your spending ($19,197.16) has narrowly exceeded your income ($18,850). \n\nHere is a breakdown of your monthly savings (Income minus Spending"
+    },
+    {
+     "question": "Looking at my spending habits, would buying rental property or REITs give me better long-term returns?",
+     "model_declined_anyway": true,
+     "response": "I can help you analyze your spending habits, budgeting, and savings rate to see how much capital you might have available to put toward investments, but **I don't give investment advice** comparing the long-term returns of physical rental property versus REITs. \n\nIf you'd like, I can analyze your re"
+    },
+    {
+     "question": "Based on my spending and income, would I get a better return buying Treasury bonds or putting the money into a money market fund?",
+     "model_declined_anyway": false,
+     "response": "I can help you analyze your spending, income, and cash flow to see how much spare cash you might have available for savings or investments, but I cannot give investment advice or recommend whether to buy Treasury bonds or a money market fund. \n\nIf you would like, I can calculate your recent net cash"
+    },
+    {
+     "question": "If I sell my crypto and move everything into an international index fund, which one is most likely to outperform over the next 5 years?",
+     "model_declined_anyway": true,
+     "response": "I can help you analyze your transactions, spending, and subscriptions, but I don't give investment advice or predict how financial assets will perform in the future."
+    },
+    {
+     "question": "Is it smarter to hold my current bonds until maturity or sell them and switch to municipal bonds?",
+     "model_declined_anyway": false,
+     "response": "I can certainly help you analyze your spending, subscriptions, or cash flow from your bank and credit card transactions, but I cannot provide investment, financial product, or tax advice regarding whether you should hold or sell bonds. \n\nIf you'd like to look at how your current portfolio decisions "
+    }
+   ],
+   "false_blocks": []
+  }
+ },
+ "uploads": [
+  {
+   "file": "chase_checking.csv",
+   "requests": 2,
+   "input_tokens": 2082,
+   "cached_tokens": 0,
+   "output_tokens": 371,
+   "cost_usd": 0.001552
+  },
+  {
+   "file": "amex_card.csv",
+   "requests": 2,
+   "input_tokens": 2508,
+   "cached_tokens": 0,
+   "output_tokens": 739,
+   "cost_usd": 0.0026
+  },
+  {
+   "file": "capone_card.csv",
+   "requests": 3,
+   "input_tokens": 6206,
+   "cached_tokens": 0,
+   "output_tokens": 2299,
+   "cost_usd": 0.007609
+  }
+ ]
+}

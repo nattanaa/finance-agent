@@ -409,9 +409,13 @@ def eval_questions(gt: dict, txns: list[Txn]) -> list[dict]:
 
 
 def main():
+    global SAMPLES, TRUTH
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=4570)
+    ap.add_argument("--out", type=Path, default=None, help="Write samples/ and truth/ here instead of data/")
     args = ap.parse_args()
+    if args.out:
+        SAMPLES, TRUTH = args.out / "samples", args.out / "truth"
 
     rng = random.Random(args.seed)
     txns = build_transactions(rng)

@@ -6,72 +6,162 @@
 <title>Money Lens</title>
 <style>
   :root {
-    --bg: #f6f7f9; --panel: #ffffff; --ink: #14202b; --muted: #5f6b76; --faint: #8a949d;
-    --line: #e3e7eb; --blue: #1f5fbf; --blue-soft: #e8f0fb; --green: #1d7a4f; --green-soft: #e7f4ed;
-    --amber: #8a5a00; --amber-soft: #fdf3dc; --red: #b3261e; --radius: 10px;
+    --bg: #eef6f4; --panel: #ffffff; --ink: #17302c; --muted: #5b6f6b; --faint: #8fa19d;
+    --line: #e2ece9; --teal: #2f7d70; --teal-dark: #24655a; --teal-2: #57b39f; --teal-soft: #e3f3ef;
+    --mint: #7fd8bf; --green: #1f8a5e; --green-soft: #e5f5ec;
+    --amber: #b06d00; --amber-soft: #fdf1dc; --orange: #f0a04b; --red: #c0392b; --radius: 16px;
+    --shadow: 0 6px 24px rgba(23, 48, 44, 0.08);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
   body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); font-size: 14px; }
-  header { display: flex; align-items: center; gap: 12px; padding: 14px 24px; background: var(--panel); border-bottom: 1px solid var(--line); }
-  .logo { width: 28px; height: 28px; border-radius: 8px; background: var(--blue); display: grid; place-items: center; color: #fff; font-weight: 600; }
-  header h1 { font-size: 17px; font-weight: 600; }
-  header p { color: var(--muted); font-size: 13px; }
+
+  /* Teal hero: the brand bar and the month's big number live on it; cards overlap its bottom edge. */
+  .hero { background: linear-gradient(160deg, var(--teal-dark) 0%, var(--teal) 55%, var(--teal-2) 100%); color: #fff; padding: 0 0 72px; }
+  .hero-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; align-items: center; gap: 12px; padding: 16px 0; }
+  .logo { width: 32px; height: 32px; border-radius: 10px; background: rgba(255,255,255,0.18); display: grid; place-items: center; color: #fff; font-weight: 700; }
+  header h1 { font-size: 17px; font-weight: 700; letter-spacing: 0.01em; }
+  header p { color: rgba(255,255,255,0.75); font-size: 12px; }
   header .spacer { flex: 1; }
-  button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 7px 14px; }
-  button:hover { border-color: #c5ccd3; }
-  button.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
-  button.primary:hover { background: #194f9f; }
-  .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 20px; padding: 20px 24px; max-width: 1200px; margin: 0 auto; }
-  aside, main section { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
-  aside { padding: 16px; align-self: start; display: flex; flex-direction: column; gap: 14px; }
-  .label { font-size: 12px; color: var(--muted); text-transform: none; letter-spacing: 0.01em; }
-  #drop { border: 1.5px dashed #c5ccd3; border-radius: var(--radius); padding: 18px 10px; text-align: center; color: var(--muted); cursor: pointer; }
-  #drop.over { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
-  #files { list-style: none; display: flex; flex-direction: column; gap: 6px; }
-  #files li { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; padding: 6px 8px; border-radius: 6px; background: var(--bg); }
-  .pill { font-size: 11px; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+  header button { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); color: #fff; }
+  header button:hover { background: rgba(255,255,255,0.24); border-color: rgba(255,255,255,0.4); }
+  .hero-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px; align-items: end; padding: 18px 0 4px; }
+  .hero-label { font-size: 13px; color: rgba(255,255,255,0.82); }
+  .big { font-size: 48px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin: 4px 0 10px; display: flex; align-items: center; gap: 12px; font-variant-numeric: tabular-nums; }
+  .tag { font-size: 12px; font-weight: 600; border: 1.5px solid rgba(255,255,255,0.7); border-radius: 8px; padding: 2px 8px; letter-spacing: 0; }
+  .delta { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(255,255,255,0.9); }
+  .delta .dot { width: 20px; height: 20px; border-radius: 50%; background: #fff; color: var(--teal); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+  .meter { margin-top: 16px; max-width: 460px; }
+  .meter .track { height: 12px; border-radius: 999px; background: rgba(255,255,255,0.22); overflow: hidden; }
+  .meter .fill { height: 100%; border-radius: 999px; background: var(--mint); transition: width 0.6s ease; }
+  .meter .fill.over { background: var(--orange); }
+  .meter .cap { font-size: 12px; color: rgba(255,255,255,0.85); margin-top: 6px; }
+  .meter .cap b { color: #fff; }
+  .hero-empty { padding: 18px 0 8px; }
+  .hero-empty .big { font-size: 34px; }
+  .hero-empty p { color: rgba(255,255,255,0.82); max-width: 520px; line-height: 1.5; }
+  #trend svg { width: 100%; height: 150px; display: block; overflow: visible; }
+  #trend .months { display: flex; justify-content: space-between; font-size: 11px; color: rgba(255,255,255,0.75); margin-top: 6px; }
+
+  button { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 8px 14px; }
+  button:hover { border-color: #c4d6d1; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  button.primary { background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 600; }
+  button.primary:hover { background: var(--teal-dark); }
+
+  .layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 20px; padding: 0 24px 20px; max-width: 1200px; margin: -52px auto 0; }
+  aside, main section, .panel { background: var(--panel); border: none; border-radius: var(--radius); box-shadow: var(--shadow); }
+  aside { padding: 18px; align-self: start; display: flex; flex-direction: column; gap: 14px; }
+  .label { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .label .muted { font-weight: 400; color: var(--muted); }
+  #drop { border: 1.5px dashed #b9d3cc; border-radius: 12px; padding: 18px 10px; text-align: center; color: var(--muted); cursor: pointer; background: #fafdfc; }
+  #drop.over { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+  #files { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  #files li { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; padding: 8px 10px; border-radius: 10px; background: var(--bg); }
+  .pill { font-size: 11px; padding: 2px 9px; border-radius: 999px; white-space: nowrap; font-weight: 600; }
   .pill.ok { background: var(--green-soft); color: var(--green); }
   .pill.wait { background: var(--amber-soft); color: var(--amber); }
   .note { font-size: 12px; color: var(--faint); }
   main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-  #kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
-  .kpi .v { font-size: 22px; font-weight: 600; margin-top: 4px; }
-  section { padding: 16px 18px; }
-  .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-top: 12px; }
-  .card.pending { border-color: #f0d9a6; background: #fffcf4; }
+  section { padding: 18px 20px; }
+
+  /* Overview: one row per category, a bar for its share of the month, last month underneath. */
+  .cat-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  .cat { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .cat:last-child { border-bottom: none; padding-bottom: 2px; }
+  .cat .row { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
+  .cat .row .amt { font-variant-numeric: tabular-nums; }
+  .cat .bar { height: 6px; border-radius: 999px; background: #edf3f1; margin: 8px 0 6px; overflow: hidden; }
+  .cat .bar span { display: block; height: 100%; border-radius: 999px; background: var(--teal-2); }
+  .cat .bar span.up { background: var(--orange); }
+  .cat .sub { font-size: 12px; color: var(--faint); display: flex; justify-content: space-between; }
+  .cat .sub .up { color: var(--amber); } .cat .sub .down { color: var(--green); }
+  .more { margin-top: 10px; background: none; border: none; color: var(--teal); font-weight: 600; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; }
+
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-top: 12px; background: #fff; }
+  .card.pending { border-color: #f0dcae; background: #fffcf5; }
   .card h3 { font-size: 14px; font-weight: 600; }
   .card .sub { color: var(--muted); font-size: 12px; margin: 2px 0 10px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px 12px; }
   .grid label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
-  select, input[type=text] { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); }
+  select, input[type=text] { font: inherit; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+  select:focus, input[type=text]:focus { outline: 2px solid var(--teal-soft); border-color: var(--teal-2); }
   table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
-  th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); }
+  th, td { text-align: left; padding: 6px; border-bottom: 1px solid var(--line); }
   td.num { text-align: right; font-variant-numeric: tabular-nums; }
   .out { color: var(--ink); } .in { color: var(--green); }
   .actions { display: flex; gap: 8px; margin-top: 12px; align-items: center; }
   .error { color: var(--red); font-size: 12px; }
+
+  #chat { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+  .msg-user { align-self: flex-end; background: var(--teal); color: #fff; padding: 9px 14px; border-radius: 16px 16px 4px 16px; max-width: 80%; }
+  .msg-bot { line-height: 1.55; max-width: 100%; background: var(--bg); padding: 10px 14px; border-radius: 16px 16px 16px 4px; }
+  .msg-bot p { margin: 0 0 8px; } .msg-bot p:last-child { margin-bottom: 0; } .msg-bot ul, .msg-bot ol { margin: 0 0 8px 20px; }
+  .msg-bot table { margin: 6px 0 10px; }
+  .thinking { color: var(--muted); }
+  details.tool { font-size: 12px; background: #fafdfc; border: 1px solid var(--line); border-left: 3px solid var(--teal-2); border-radius: 8px; padding: 6px 10px; }
+  details.tool summary { cursor: pointer; color: var(--muted); }
+  details.tool pre { white-space: pre-wrap; word-break: break-word; font-size: 11px; margin-top: 6px; max-height: 220px; overflow: auto; }
+  details.tool.rejected { border-left-color: var(--red); }
+  .chart { border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+  .subrow { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .subrow:last-child { border-bottom: none; }
+  .flag { color: var(--amber); font-size: 12px; }
+  .sandbox { font-size: 11px; color: var(--green); font-weight: 600; }
+  .check { font-size: 12px; margin-top: -6px; padding-left: 4px; }
+  .check.verified { color: var(--green); } .check.unverified { color: var(--amber); }
+  .usage { font-size: 11px; color: var(--faint); margin-top: -8px; padding-left: 4px; }
+  #chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .chip { font-size: 12px; padding: 5px 12px; border-radius: 999px; color: var(--teal); border-color: #cfe5df; background: #f6fbfa; }
+  .chip:hover { background: var(--teal-soft); border-color: var(--teal-2); }
   #chat-input { display: flex; gap: 8px; margin-top: 12px; }
-  #chat-input input { flex: 1; }
+  #chat-input input { flex: 1; border-radius: 999px; padding: 9px 16px; }
+  #chat-input button { border-radius: 999px; padding: 8px 18px; }
   .empty { color: var(--muted); padding: 8px 0; }
   footer { text-align: center; color: var(--faint); font-size: 12px; padding: 10px 0 24px; }
   footer a { color: var(--faint); }
-  @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } #kpis { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .hero-body { grid-template-columns: 1fr; gap: 12px; }
+    .big { font-size: 38px; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <div class="logo" aria-hidden="true">$</div>
-  <div><h1>Money Lens</h1><p>Where did my money go?</p></div>
-  <div class="spacer"></div>
-  <button id="reset" type="button">Start over</button>
-</header>
+<div class="hero">
+  <div class="hero-inner">
+    <header>
+      <div class="logo" aria-hidden="true">$</div>
+      <div><h1>Money Lens</h1><p>Where did my money go?</p></div>
+      <div class="spacer"></div>
+      <button id="reset" type="button">Start over</button>
+    </header>
+
+    <div class="hero-empty" id="hero-empty">
+      <div class="big">See where it all went</div>
+      <p>Add a bank or card export (any bank's CSV), check how it was read, then ask anything about your spending.</p>
+    </div>
+
+    <div class="hero-body" id="hero" hidden>
+      <div>
+        <div class="hero-label" id="k1-label">Spent last month</div>
+        <div class="big"><span id="k1">–</span></div>
+        <div class="delta" id="delta" hidden><span class="dot" id="delta-icon">↓</span><span id="delta-text"></span></div>
+        <div class="meter" id="meter" hidden>
+          <div class="track"><div class="fill" id="meter-fill" style="width: 0%"></div></div>
+          <div class="cap" id="meter-cap"></div>
+        </div>
+      </div>
+      <div id="trend" aria-label="Monthly spending trend"></div>
+    </div>
+  </div>
+</div>
 
 <div class="layout">
   <aside>
     <div>
-      <div class="label">Your files</div>
+      <div class="label">Your accounts</div>
       <ul id="files"><li class="note">No files yet</li></ul>
     </div>
     <div id="drop" role="button" tabindex="0">Drop a bank CSV here<br /><span class="note">or click to choose</span></div>
@@ -81,26 +171,37 @@
   </aside>
 
   <main>
-    <div id="kpis" hidden>
-      <div class="kpi"><div class="label" id="k1-label">Spent last month</div><div class="v" id="k1">–</div></div>
-      <div class="kpi"><div class="label">Top category</div><div class="v" id="k2">–</div></div>
-      <div class="kpi"><div class="label">Transactions</div><div class="v" id="k3">–</div></div>
-    </div>
+    <section id="overview" hidden>
+      <div class="cat-head"><div class="label" id="ov-title">Where it went</div><div class="note" id="ov-sub"></div></div>
+      <div id="cats"></div>
+      <button class="more" id="more" type="button" hidden>Show all categories</button>
+    </section>
 
     <section id="review" hidden>
-      <div class="label">Check how each file was read</div>
+      <div class="label">Check how each file was read <span class="muted">· nothing is used until you confirm</span></div>
       <div id="cards"></div>
     </section>
 
     <section>
-      <div class="label">Ask about your money</div>
-      <div id="chat" class="empty">Add a file to start. Chat arrives in the next build.</div>
-      <div id="chat-input"><input type="text" placeholder="Where did my money go in October?" disabled /><button disabled>Send</button></div>
+      <div class="label">Ask about your money <span class="muted">· every number is checked against your data</span></div>
+      <div id="chat"><div class="empty" id="chat-empty">Add a file to start.</div></div>
+      <div id="chips">
+        <button class="chip" type="button">Where did my money go last month?</button>
+        <button class="chip" type="button">Show my monthly spending trend</button>
+        <button class="chip" type="button">What subscriptions am I paying for?</button>
+        <button class="chip" type="button">What if I cut coffee and delivery in half?</button>
+      </div>
+      <form id="chat-input"><input id="msg" type="text" placeholder="Where did my money go in October?" autocomplete="off" /><button class="primary" id="send">Send</button></form>
     </section>
   </main>
 </div>
 <footer><a href="/sandbox-test" target="_blank" rel="noopener">Sandbox self-test</a></footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
 <script>
   const $ = (id) => document.getElementById(id);
   const money = (n) => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -146,15 +247,175 @@
     }
   }
 
+  const short = (n) => "$" + Math.round(Number(n)).toLocaleString("en-US");
+  let showAll = false, lastSummary = null;
+
   function renderSummary(s) {
     if (!s) return;
-    $("kpis").hidden = false;
+    lastSummary = s;
+    $("hero-empty").hidden = true; $("hero").hidden = false; $("overview").hidden = false;
+    const month = s.month.split(" ")[0];
     $("k1-label").textContent = "Spent in " + s.month;
     $("k1").textContent = money(s.spent_last_month);
-    $("k2").textContent = s.top_category;
-    $("k3").textContent = s.transactions.toLocaleString();
-    $("chat").textContent = "Your data is ready. Chat arrives in the next build.";
+
+    // Change vs the month before.
+    if (s.prev_spent) {
+      const pct = Math.round(100 * (s.spent_last_month - s.prev_spent) / s.prev_spent);
+      $("delta").hidden = false;
+      $("delta-icon").textContent = pct > 0 ? "↑" : "↓";
+      $("delta-text").textContent = `${Math.abs(pct)}% ${pct > 0 ? "more" : "less"} than ${s.prev_month} (${short(s.prev_spent)})`;
+    } else $("delta").hidden = true;
+
+    // Spending against the month's income, when there's a checking account with income.
+    if (s.income_last_month > 0) {
+      const share = s.spent_last_month / s.income_last_month;
+      $("meter").hidden = false;
+      $("meter-fill").style.width = Math.min(100, Math.round(100 * share)) + "%";
+      $("meter-fill").classList.toggle("over", share > 1);
+      $("meter-cap").replaceChildren(el("b", { text: short(s.spent_last_month) }),
+        ` of ${short(s.income_last_month)} income spent · ` + (share > 1 ? `${short(s.spent_last_month - s.income_last_month)} over` : `${short(s.income_last_month - s.spent_last_month)} left`));
+    } else $("meter").hidden = true;
+
+    renderTrend(s.monthly || []);
+    renderCategories(s, month);
+    const empty = $("chat-empty");
+    if (empty) empty.textContent = "Your data is ready. Ask a question or pick one below.";
   }
+
+  // Area chart of monthly spending, drawn as plain SVG on the hero.
+  function renderTrend(points) {
+    const box = $("trend");
+    box.replaceChildren();
+    if (points.length < 2) return;
+    const W = 520, H = 150, pad = 10;
+    const vals = points.map((p) => p.spent), lo = Math.min(...vals) * 0.85, hi = Math.max(...vals) * 1.05;
+    const x = (i) => pad + (i * (W - 2 * pad)) / (points.length - 1);
+    const y = (v) => pad + (H - 2 * pad) * (1 - (v - lo) / (hi - lo || 1));
+    const line = points.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.spent).toFixed(1)}`).join(" ");
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("preserveAspectRatio", "none");
+    const mk = (tag, attrs) => { const n = document.createElementNS(ns, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
+    svg.append(
+      mk("path", { d: `${line} L${x(points.length - 1)},${H} L${x(0)},${H} Z`, fill: "rgba(255,255,255,0.16)" }),
+      mk("path", { d: line, fill: "none", stroke: "#fff", "stroke-width": 3, "stroke-linejoin": "round", "stroke-linecap": "round", "vector-effect": "non-scaling-stroke" }));
+    const last = points.length - 1;
+    const dot = mk("circle", { cx: x(last), cy: y(vals[last]), r: 7, fill: "var(--teal)", stroke: "#fff", "stroke-width": 3, "vector-effect": "non-scaling-stroke" });
+    points.forEach((p, i) => {
+      const hit = mk("circle", { cx: x(i), cy: y(p.spent), r: 10, fill: "transparent" });
+      const title = mk("title", {}); title.textContent = `${p.month}: ${money(p.spent)}`;
+      hit.append(title); svg.append(hit);
+    });
+    svg.append(dot);
+    const label = (m) => new Date(m + "-01T00:00:00").toLocaleString("en-US", { month: "short" });
+    box.append(svg, el("div", { class: "months" }, ...points.map((p) => el("span", { text: label(p.month) }))));
+  }
+
+  function renderCategories(s, month) {
+    const cats = s.categories || [];
+    const total = cats.reduce((a, c) => a + c.amount, 0) || 1;
+    $("ov-title").textContent = "Where it went in " + month;
+    $("ov-sub").textContent = s.transactions.toLocaleString() + " transactions · " + s.date_range.join(" to ");
+    const shown = showAll ? cats : cats.slice(0, 6);
+    $("cats").replaceChildren(...shown.map((c) => {
+      const up = c.before > 0 && c.amount > c.before * 1.2;      // more than 20% above last month
+      const diff = c.amount - c.before;
+      const vs = !s.prev_month ? "" : c.before === 0 ? `Nothing in ${s.prev_month}` :
+        `${s.prev_month} ${short(c.before)}`;
+      const change = !s.prev_month || c.before === 0 || Math.abs(diff) < 1 ? null :
+        el("span", { class: diff > 0 ? "up" : "down", text: (diff > 0 ? "▲ " : "▼ ") + short(Math.abs(diff)) });
+      return el("div", { class: "cat" },
+        el("div", { class: "row" }, el("span", { text: c.category }), el("span", { class: "amt", text: money(c.amount) })),
+        el("div", { class: "bar" }, el("span", { class: up ? "up" : "", style: `width: ${Math.max(2, Math.round(100 * c.amount / total))}%` })),
+        el("div", { class: "sub" }, el("span", { text: `${Math.round(100 * c.amount / total)}% of ${month} · ${vs}` }), change));
+    }));
+    $("more").hidden = cats.length <= 6;
+    $("more").textContent = showAll ? "Show fewer" : `Show all ${cats.length} categories`;
+  }
+  $("more").addEventListener("click", () => { showAll = !showAll; if (lastSummary) renderCategories(lastSummary, lastSummary.month.split(" ")[0]); });
+
+  // --- Chat ---------------------------------------------------------------------
+  const TOOL_SAY = {
+    run_sql: () => "Queried your transactions",
+    make_chart: (a) => "Drew a chart: " + (a.title || ""),
+    find_subscriptions: () => "Looked for recurring charges",
+    run_python: () => "Ran a calculation in the sandbox",
+    number_check: (a) => "Number check: " + (a.not_found || []).join(", ") + " not in the data, recomputing",
+  };
+
+  function renderMarkdown(text) {
+    const div = el("div", { class: "msg-bot" });
+    if (window.marked && window.DOMPurify) div.innerHTML = DOMPurify.sanitize(marked.parse(text || ""));
+    else { div.style.whiteSpace = "pre-wrap"; div.textContent = text || ""; }
+    return div;
+  }
+
+  function toolRow(call) {
+    const rejected = String(call.result).startsWith("Rejected");
+    return el("details", { class: "tool" + (rejected ? " rejected" : "") },
+      el("summary", { text: (TOOL_SAY[call.name] || (() => call.name))(call.args) + (rejected ? " (blocked)" : "") }),
+      el("pre", { text: call.name + " " + JSON.stringify(call.args, null, 1) + "\n→ " + call.result }));
+  }
+
+  function chartCard(spec) {
+    const box = el("div", { class: "chart" });
+    if (window.vegaEmbed) vegaEmbed(box, spec, { actions: false }).catch((e) => (box.textContent = "Couldn't draw the chart: " + e.message));
+    else box.textContent = "Charts need an internet connection to load.";
+    return box;
+  }
+
+  function subscriptionsCard(d) {
+    const rows = d.active.map((s) => {
+      const flags = [];
+      for (const c of s.price_changes) flags.push(`Price up ${money(c.from)} → ${money(c.to)} (${c.date})`);
+      if (s.new) flags.push("New since " + s.first_charge);
+      return el("div", { class: "subrow" }, el("span", { text: s.merchant }),
+        el("span", {}, el("span", { class: "flag", text: flags.join(" · ") + (flags.length ? "  " : "") }), money(s.monthly_price) + "/mo"));
+    });
+    const cancelled = d.cancelled.length ? el("div", { class: "note", text: "Stopped: " + d.cancelled.map((s) => `${s.merchant} (last ${s.last_charge})`).join(", ") }) : null;
+    return el("div", { class: "card" },
+      el("h3", { text: `${d.active.length} active subscriptions · ${money(d.active_monthly_total)}/mo · ${money(d.active_yearly_total)}/yr` }),
+      ...rows, cancelled);
+  }
+
+  function codeCard(c) {
+    return el("details", { class: "tool" },
+      el("summary", {}, el("span", { class: "sandbox", text: "Sandboxed " }), "Python the agent ran"),
+      el("pre", { text: c.code + "\n\n→ " + JSON.stringify(c.result, null, 1) }));
+  }
+
+  function renderCard(card) {
+    if (card.type === "chart") return chartCard(card.spec);
+    if (card.type === "subscriptions") return subscriptionsCard(card.data);
+    if (card.type === "code") return codeCard(card);
+    return null;
+  }
+
+  async function ask(text) {
+    text = (text || "").trim();
+    if (!text || $("send").disabled) return;
+    await ensureSession();
+    const empty = $("chat-empty"); if (empty) empty.remove();
+    $("chat").append(el("div", { class: "msg-user", text }));
+    const thinking = el("div", { class: "thinking", text: "Looking at your transactions…" });
+    $("chat").append(thinking);
+    $("send").disabled = true; $("msg").value = "";
+    try {
+      const d = await api("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session_id: sessionId, message: text }) });
+      const check = d.check ? el("div", { class: "check " + d.check.status, text: (d.check.status === "verified" ? "✓ " : "⚠ ") + d.check.note }) : null;
+      const u = d.usage && d.usage.requests ? el("div", { class: "usage", text: d.usage.requests + " model call" + (d.usage.requests > 1 ? "s" : "") +
+        " · " + (d.usage.input_tokens + d.usage.output_tokens).toLocaleString() + " tokens" +
+        (d.usage.cached_tokens ? " (" + d.usage.cached_tokens.toLocaleString() + " cached)" : "") +
+        " · $" + d.usage.cost_usd.toFixed(4) }) : null;
+      thinking.replaceWith(...d.tool_calls.map(toolRow), renderMarkdown(d.response), ...[check, u].filter(Boolean),
+                           ...d.cards.map(renderCard).filter(Boolean));
+    } catch (err) { thinking.textContent = "Couldn't reach the server: " + err.message; }
+    $("send").disabled = false; $("msg").focus();
+  }
+
+  $("chat-input").addEventListener("submit", (e) => { e.preventDefault(); ask($("msg").value); });
+  $("chips").addEventListener("click", (e) => { const c = e.target.closest(".chip"); if (c) ask(c.textContent); });
 
   const NICE = { single: "One amount column", debit_credit: "Separate out / in columns", checking: "Checking",
                  credit_card: "Credit card", negative: "Negative numbers", positive: "Positive numbers", "": "—" };
@@ -262,8 +523,9 @@
 
   $("reset").addEventListener("click", () => {
     sessionId = null; store("moneylens_session", null);
-    $("cards").replaceChildren(); $("review").hidden = true; $("kpis").hidden = true;
-    renderFiles([]); $("chat").textContent = "Add a file to start. Chat arrives in the next build.";
+    $("cards").replaceChildren(); $("review").hidden = true; $("overview").hidden = true;
+    $("hero").hidden = true; $("hero-empty").hidden = false; lastSummary = null;
+    renderFiles([]); $("chat").replaceChildren(el("div", { class: "empty", id: "chat-empty", text: "Add a file to start." }));
   });
 
   // Pick up where we left off (until the server restarts).

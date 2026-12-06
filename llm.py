@@ -11,6 +11,8 @@ import sys
 
 from pydantic import BaseModel, ValidationError
 
+import usage
+
 MODEL = os.environ.get("MONEYLENS_MODEL", "vertex_ai/gemini-3.5-flash-lite")
 
 
@@ -45,6 +47,7 @@ def llm_json(prompt: str, schema: type[BaseModel]) -> BaseModel:
                 messages=messages,
                 response_format={"type": "json_object"},
             )
+            usage.record_llm(usage.from_litellm(response))  # counted even if the JSON turns out bad
             text = response.choices[0].message.content
             return schema.model_validate_json(text)
         except ValidationError as e:
