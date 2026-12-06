@@ -112,17 +112,24 @@
   .error { color: var(--red); font-size: 12px; }
 
   #chat-panel { display: flex; flex-direction: column; height: calc(100vh - 240px); max-height: 900px; min-height: 460px; }
-  #chat { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; flex: 1; overflow-y: auto; padding-right: 4px; min-height: 0; }
+  #chat { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; flex: 1; overflow-y: auto; overflow-x: hidden; padding-right: 4px; min-height: 0; }
+  #chat > * { min-width: 0; max-width: 100%; flex-shrink: 0; }  /* items keep their height; the chat scrolls instead */
   .msg-user { align-self: flex-end; background: var(--teal); color: #fff; padding: 9px 14px; border-radius: 16px 16px 4px 16px; max-width: 80%; }
   .msg-bot { line-height: 1.55; max-width: 100%; background: var(--bg); padding: 10px 14px; border-radius: 16px 16px 16px 4px; }
   .msg-bot p { margin: 0 0 8px; } .msg-bot p:last-child { margin-bottom: 0; } .msg-bot ul, .msg-bot ol { margin: 0 0 8px 20px; }
-  .msg-bot table { margin: 6px 0 10px; }
+  .msg-bot { overflow-wrap: anywhere; }
+  .msg-bot table { margin: 6px 0 10px; display: block; overflow-x: auto; }
+  .msg-bot pre, .msg-bot code { white-space: pre-wrap; word-break: break-word; }
   .thinking { color: var(--muted); }
+  .hint { background: var(--amber-soft); color: var(--amber); padding: 10px 14px; border-radius: 16px 16px 16px 4px; line-height: 1.5; }
+  .card.flash { box-shadow: 0 0 0 3px var(--orange); transition: box-shadow 0.3s; }
   details.tool { font-size: 12px; background: #fafdfc; border: 1px solid var(--line); border-left: 3px solid var(--teal-2); border-radius: 8px; padding: 6px 10px; }
   details.tool summary { cursor: pointer; color: var(--muted); }
   details.tool pre { white-space: pre-wrap; word-break: break-word; font-size: 11px; margin-top: 6px; max-height: 220px; overflow: auto; }
   details.tool.rejected { border-left-color: var(--red); }
-  .chart { border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+  .chart { border: 1px solid var(--line); border-radius: 12px; padding: 10px; width: 100%; min-width: 0; min-height: 260px; overflow: hidden; }
+  .chart .vega-embed { width: 100%; }
+  .scope { font-size: 11px; color: var(--amber); margin-top: -8px; padding-left: 4px; }
   .subrow { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
   .subrow:last-child { border-bottom: none; }
   .flag { color: var(--amber); font-size: 12px; }
@@ -131,6 +138,8 @@
   .check.verified { color: var(--green); } .check.unverified { color: var(--amber); }
   .usage { font-size: 11px; color: var(--faint); margin-top: -8px; padding-left: 4px; }
   #chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .chatting #chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+  .chatting #chips .chip { white-space: nowrap; flex: none; }
   .chip { font-size: 12px; padding: 5px 12px; border-radius: 999px; color: var(--teal); border-color: #cfe5df; background: #f6fbfa; }
   .chip:hover { background: var(--teal-soft); border-color: var(--teal-2); }
   #chat-input { display: flex; gap: 8px; margin-top: 12px; }
@@ -264,7 +273,9 @@
   }
 
   // Each account is a button: it reopens how the file was read, so the check isn't a one-time step.
+  let currentFiles = [];
   function renderFiles(files) {
+    currentFiles = files;
     const list = $("files");
     list.replaceChildren(...files.map((f) => {
       const ok = f.status === "confirmed";
@@ -401,9 +412,15 @@
       el("pre", { text: call.name + " " + JSON.stringify(call.args, null, 1) + "\n→ " + call.result }));
   }
 
+  // Keep the newest answer in view, chart included (charts finish drawing after the text).
+  let latestQuestion = null;
+  function followLatest() { const chat = $("chat"); chat.scrollTop = chat.scrollHeight; }
+
   function chartCard(spec) {
     const box = el("div", { class: "chart" });
-    if (window.vegaEmbed) vegaEmbed(box, spec, { actions: false }).catch((e) => (box.textContent = "Couldn't draw the chart: " + e.message));
+    // Charts finish drawing after the answer is on screen: bring the new answer into view once they do.
+    if (window.vegaEmbed) vegaEmbed(box, spec, { actions: false }).then(followLatest)
+      .catch((e) => (box.textContent = "Couldn't draw the chart: " + e.message));
     else box.textContent = "Charts need an internet connection to load.";
     return box;
   }
@@ -440,7 +457,21 @@
     if (!text || $("send").disabled) return;
     await ensureSession();
     const empty = $("chat-empty"); if (empty) empty.remove();
-    $("chat").append(el("div", { class: "msg-user", text }));
+    latestQuestion = el("div", { class: "msg-user", text });
+    $("chat").append(latestQuestion);
+    document.body.classList.add("chatting");
+    // No confirmed file yet: say what to do instead of asking the server.
+    if (!lastSummary) {
+      const pending = $("cards").querySelectorAll(".card.pending").length;
+      $("chat").append(el("div", { class: "hint", text: pending
+        ? `First check how your ${pending === 1 ? "file was" : pending + " files were"} read and click “Looks right” on each card. Then I can answer.`
+        : "First add a bank CSV or click “Try with sample data”, and confirm how it was read. Then I can answer." }));
+      $("msg").value = text;   // keep the question so they can send it again
+      $("chat").scrollTop = $("chat").scrollHeight;
+      const first = $("cards").querySelector(".card.pending");
+      if (first) { first.scrollIntoView({ behavior: "smooth", block: "start" }); first.classList.add("flash"); setTimeout(() => first.classList.remove("flash"), 1600); }
+      return;
+    }
     const thinking = el("div", { class: "thinking", text: "Looking at your transactions…" });
     $("chat").append(thinking);
     $("chat").scrollTop = $("chat").scrollHeight;
@@ -453,10 +484,14 @@
         " · " + (d.usage.input_tokens + d.usage.output_tokens).toLocaleString() + " tokens" +
         (d.usage.cached_tokens ? " (" + d.usage.cached_tokens.toLocaleString() + " cached)" : "") +
         " · $" + d.usage.cost_usd.toFixed(4) }) : null;
-      thinking.replaceWith(...d.tool_calls.map(toolRow), renderMarkdown(d.response), ...[check, u].filter(Boolean),
+      // Some files added but not confirmed: say which ones the answer used.
+      const used = currentFiles.filter((f) => f.status === "confirmed"), waiting = currentFiles.length - used.length;
+      const scope = d.tool_calls.length && used.length && waiting ? el("div", { class: "scope",
+        text: `Answers use ${used.map((f) => f.filename).join(", ")} only. ${waiting} more ${waiting === 1 ? "file needs" : "files need"} a check.` }) : null;
+      thinking.replaceWith(...d.tool_calls.map(toolRow), renderMarkdown(d.response), ...[check, u, scope].filter(Boolean),
                            ...d.cards.map(renderCard).filter(Boolean));
     } catch (err) { thinking.textContent = "Couldn't reach the server: " + err.message; }
-    $("chat").scrollTop = $("chat").scrollHeight;
+    followLatest();
     $("send").disabled = false; $("msg").focus();
   }
 
@@ -571,6 +606,8 @@
 
   function showUploads(uploads) {
     $("review").hidden = false;
+    const empty = $("chat-empty");
+    if (empty && !lastSummary) empty.textContent = "Check how each file was read and click “Looks right”. Then ask me anything.";
     for (const up of uploads) $("cards").append(mappingCard(up));
     api("/api/files?session_id=" + sessionId).then((d) => renderFiles(d.files)).catch(() => {});
   }
@@ -612,6 +649,7 @@
     sessionId = null; store("moneylens_session", null);
     $("cards").replaceChildren(); $("review").hidden = true; $("overview").hidden = true;
     $("hero").hidden = true; $("hero-empty").hidden = false; lastSummary = null;
+    document.body.classList.remove("chatting"); latestQuestion = null;
     renderFiles([]); $("chat").replaceChildren(el("div", { class: "empty", id: "chat-empty", text: "Add a file to start." }));
   });
 

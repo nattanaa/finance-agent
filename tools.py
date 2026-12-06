@@ -75,7 +75,8 @@ def chart_spec(rows: list[dict], chart_type: str, x: str, y: str, title: str, co
                 "encoding": {"theta": {"field": y, "type": "quantitative"},
                              "color": {"field": x, "type": "nominal"},
                              "tooltip": [{"field": x}, {"field": y, "format": "$,.2f"}]}}
-    enc = {"x": {"field": x, "type": x_type, "sort": "-y" if chart_type == "bar" and x_type == "nominal" else None},
+    enc = {"x": {"field": x, "type": x_type, "sort": "-y" if chart_type == "bar" and x_type == "nominal" else None,
+                 "axis": {"labelAngle": -40, "labelLimit": 110} if x_type == "nominal" else {}},
            "y": {"field": y, "type": "quantitative", "axis": {"format": "$,.0f"}},
            "tooltip": [{"field": x}, {"field": y, "format": "$,.2f"}]}
     if color:
@@ -86,7 +87,9 @@ def chart_spec(rows: list[dict], chart_type: str, x: str, y: str, title: str, co
             enc["xOffset"] = {"field": color}
             enc["x"]["sort"] = None
     mark = {"type": chart_type, "tooltip": True} | ({"point": True} if chart_type == "line" else {})
+    # Fit the chat column: no horizontal scrolling, labels angled instead of cut off.
     return {"$schema": "https://vega.github.io/schema/vega-lite/v5.json", "title": title, "width": "container",
+            "height": 220, "autosize": {"type": "fit", "contains": "padding"},
             "data": {"values": rows}, "mark": mark, "encoding": enc}
 
 

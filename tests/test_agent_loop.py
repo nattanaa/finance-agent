@@ -162,3 +162,37 @@ def test_chat_reports_tokens_and_cost_across_the_recompute(ctx, monkeypatch):
     assert u["cost_usd"] == round(usage.cost(u), 6)
     # 800 fresh x $0.30 + 3200 cached x $0.03 + 200 out x $2.50, per 1M
     assert abs(usage.cost(u) - (800 * 0.30 + 3200 * 0.03 + 200 * 2.50) / 1e6) < 1e-12
+
+
+def test_chat_before_confirming_explains_instead_of_failing(tmp_path, monkeypatch):
+    """Asking before any file is confirmed must get guidance, not a 500 (regression: usage logging)."""
+    from fastapi.testclient import TestClient
+
+    import app as app_mod
+    monkeypatch.setattr(ingest, "DATA_ROOT", tmp_path)
+    client = TestClient(app_mod.app)
+    s = ingest.new_session_id()
+    r = client.post("/api/chat", json={"session_id": s, "message": "Show my monthly spending trend"})
+    assert r.status_code == 200 and "Try with sample data" in r.json()["response"]
+    ingest.upload(s, "amex_card.csv", (SAMPLES / "amex_card.csv").read_bytes())  # added, not confirmed
+    r = client.post("/api/chat", json={"session_id": s, "message": "Show my monthly spending trend"})
+    assert r.status_code == 200 and "Looks right" in r.json()["response"] and r.json()["usage"]["requests"] == 0
+
+
+def test_recompute_does_not_show_the_chart_twice(ctx, monkeypatch):
+    """A chart drawn in the first round and again in the recompute shows once (seen live, 2026-12-06)."""
+    import asyncio
+
+    import agent as agent_mod
+    import chat
+    q = "SELECT category, round(sum(amount),2) AS total FROM transactions WHERE is_spending GROUP BY 1"
+    chart = {"sql": q, "chart_type": "bar", "x": "category", "y": "total", "title": "By category"}
+    total = __import__("tools").query(ingest.db_path(ctx), "SELECT round(sum(amount),2) FROM transactions WHERE is_spending")["rows"][0][0]
+    model = ScriptedModel([call("make_chart", chart, 1), say("All in, $1.23."),
+                           call("make_chart", chart, 2), call("run_sql", {"query": "SELECT round(sum(amount),2) AS t FROM transactions WHERE is_spending"}, 3),
+                           say(f"All in, ${total:,.2f}.")])
+    monkeypatch.setattr(agent_mod, "agent", agent.clone(model=model))
+    r = asyncio.run(chat.answer(ctx, "Where did it go?", conversation_id="dup-chart"))
+    assert r["check"]["status"] == "verified"
+    assert [c["type"] for c in r["cards"]] == ["chart"]
+    assert r["cards"][0]["spec"]["autosize"]["type"] == "fit"

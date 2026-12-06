@@ -112,7 +112,8 @@ async def chat(req: ChatRequest):
     ingest.session_dir(req.session_id)  # validates the id
     result = await chat_mod.answer(req.session_id, req.message)
     # One log line per answer: Cloud Run logs then give tokens and cost per request.
-    print(json.dumps({"event": "chat", "usage": result["usage"], "tools": [c["name"] for c in result["tool_calls"]]}), flush=True)
+    print(json.dumps({"event": "chat", "usage": result.get("usage"), "error": result.get("error"),
+                      "tools": [c["name"] for c in result.get("tool_calls", [])]}), flush=True)
     return result
 
 
