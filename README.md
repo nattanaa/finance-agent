@@ -73,21 +73,11 @@ Other things to try: drop `data/samples/hard/boa_checking.csv` (header on line 7
 
 ## How it works
 
-```
-CSV ─▶ ingest.py ── find header, profile columns ──▶ Gemini: column mapping (structured output)
-                                                           │
-                                     user confirms or edits (human in the loop)
-                                                           ▼
-                     categorize.py ── Gemini labels each distinct merchant ──▶ DuckDB `transactions` (per user)
+![How Money Lens works: the WRITE path from CSV to DuckDB, and the READ path from question to checked answer](design.png)
 
-question ─▶ input guardrail (investment advice?) ─▶ agent (OpenAI Agents SDK + Gemini 3.5 Flash-Lite)
-                                                      tools: run_sql · make_chart · find_subscriptions · run_python
-                                                      (tool guardrail: read-only SQL)
-                                                           ▼
-                                 verify.py: every $ amount in a tool result? ── no ─▶ one recompute
-                                                           ▼
-                                                 answer + chart / subscription / code cards
-```
+**WRITE (top):** a CSV goes through header detection, Gemini proposes the column mapping, you confirm it, Gemini labels the merchants, and the table is rebuilt in DuckDB.
+
+**READ (bottom):** a question passes the input guardrail, the agent uses four tools on a read-only database, and the number checker verifies every $ amount before the answer is shown.
 
 | File | What it does |
 |---|---|
